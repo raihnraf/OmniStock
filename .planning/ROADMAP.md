@@ -52,6 +52,14 @@
 - Springdoc OpenAPI 3.0.3 with API documentation
 - Health/actuator endpoints
 
+**Plans:** 4 plans
+
+Plans:
+- [ ] 01-01-PLAN.md — Project scaffold: Maven, Docker Compose, Spring Modulith module structure, application config
+- [ ] 01-02-PLAN.md — Shared domain: entities (Outlet, User, Role, AuditRecord), Flyway V1, repositories, DTOs, MapStruct
+- [ ] 01-03-PLAN.md — JWT auth: signup, login, refresh, logout, Spring Security filter chain, Redis token revocation
+- [ ] 01-04-PLAN.md — Outlet management + RBAC: outlet CRUD, user management, Hibernate @Filter, method security, exception handling
+
 ---
 
 ### Phase 2: Inventory Module (Complete)
