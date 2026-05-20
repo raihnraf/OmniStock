@@ -1,7 +1,7 @@
 # Project State: OmniStock
 
 **Last Updated:** 2026-05-20
-**Current Phase:** Phase 1 Complete — Foundation Ready
+**Current Phase:** Phase 2 Complete — Inventory Module
 **Milestone:** v1
 
 ## Project Reference
@@ -10,7 +10,7 @@ See: `.planning/PROJECT.md` (updated 2026-05-20)
 
 **Core value:** Accurate, real-time food cost visibility across all outlets — from raw ingredient to menu profitability
 
-**Current focus:** Phase 1 — Foundation (Shared Infrastructure + Auth + Outlet Management)
+**Current focus:** Phase 2 — Inventory Module (Item Master, Stock Ledger, Opname, Transfer, Low Stock)
 
 ---
 
@@ -19,24 +19,25 @@ See: `.planning/PROJECT.md` (updated 2026-05-20)
 | Phase | Name | Status | Plans | Progress |
 |-------|------|--------|-------|----------|
 | 1 | Foundation | ● Complete | 4/4 | 100% |
-| 2 | Inventory | ○ Pending | 0 | 0% |
+| 2 | Inventory | ● Complete | 4/4 | 100% |
 | 3 | Procurement | ○ Pending | 0 | 0% |
 | 4 | Cost Control | ○ Pending | 0 | 0% |
 | 5 | Polish | ○ Pending | 0 | 0% |
 
-**Overall:** 1/5 phases complete | 16/72 requirements verified
+**Overall:** 2/5 phases complete | 36/72 requirements verified
 
 ---
 
 ## Recent Activity
 
-**2026-05-20: Phase 1 — Foundation Complete**
-- Plan 01-01: Project scaffold — pom.xml, docker-compose.yml, application.yml, Spring Modulith 4-module structure, ModuleConfig beans, module verification test passing
-- Plan 01-02: Shared domain — 7 entity/enum classes (Outlet, User, Role, AuditRecord, etc.), Flyway V1 migration (6 tables), 4 repositories, 4 DTOs, 2 MapStruct mappers
-- Plan 01-03: JWT auth — JwtTokenProvider (access 15min + refresh 7d), JwtAuthenticationFilter, TokenBlacklistService (Redis), SecurityConfig, AuthService, AuthController (signup/login/refresh/logout), GlobalExceptionHandler
-- Plan 01-04: Outlet + RBAC — CurrentOutletContext, OutletScopingFilter (Hibernate @Filter), OutletService/Controller (CRUD, ADMIN-only), UserManagementService/Controller (7 endpoints), exception handling
-- All 16 Phase 1 requirements covered: OUTL-01~04, AUTH-01~05, RBAC-01~08, AUDT-01~04
-- `mvn compile` succeeds
+**2026-05-20: Phase 2 — Inventory Module Complete**
+- Plan 02-01: Item Master + UoM Conversion — Item/ItemUnit/UnitConversion entities, Flyway V2, ItemService (CRUD + audit), UnitConversionService (direct/reverse/same-unit conversion), 9 REST endpoints
+- Plan 02-02: Stock Movement Ledger — immutable StockMovement entity, Flyway V3, StockBalanceService (Redis cache), StockMovementService (5 movement types), StockChangedEvent, 4 REST endpoints
+- Plan 02-03: Stock Opname + Variance — OpnameSession workflow (DRAFT→SUBMITTED→APPROVED→ADJUSTED), OpnameItem with snapshotted system qty, VarianceService (by value), 10 REST endpoints
+- Plan 02-04: Stock Transfer + Low Stock — StockTransfer workflow (PENDING→DISPATCHED→RECEIVED), ItemParLevel, LowStockAlert, TransferService (dispatch/receive/cancel with reversals), 13 REST endpoints
+- All 20 Phase 2 requirements covered: ITEM-01~05, STCK-01~08, VRNC-01~04, LOW-01~03
+- `mvn compile` succeeds across all 4 plans
+- 5 Flyway migrations total (V1-V5)
 
 **2026-05-20: Project Initialized**
 - Created PROJECT.md with context, requirements, constraints, key decisions
@@ -89,7 +90,7 @@ Establish secure, outlet-scoped foundation before any business logic:
 
 ## Next Steps
 
-**Immediate:** `/gsd-execute-phase 2` — begin Phase 2 (Inventory module)
+**Immediate:** `/gsd-execute-phase 3` — begin Phase 3 (Procurement module)
 
 **Alternative:**
 - Run integration tests with Testcontainers (PostgreSQL + Redis)
@@ -109,7 +110,7 @@ Establish secure, outlet-scoped foundation before any business logic:
 - Docker Compose full stack operational
 - Demo script validated
 
-**Current Milestone Status:** Phase 1 complete — 16/72 requirements implemented
+**Current Milestone Status:** Phase 1-2 complete — 36/72 requirements implemented
 
 ---
 
