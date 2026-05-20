@@ -55,10 +55,10 @@
 **Plans:** 4 plans
 
 Plans:
-- [ ] 01-01-PLAN.md — Project scaffold: Maven, Docker Compose, Spring Modulith module structure, application config
-- [ ] 01-02-PLAN.md — Shared domain: entities (Outlet, User, Role, AuditRecord), Flyway V1, repositories, DTOs, MapStruct
-- [ ] 01-03-PLAN.md — JWT auth: signup, login, refresh, logout, Spring Security filter chain, Redis token revocation
-- [ ] 01-04-PLAN.md — Outlet management + RBAC: outlet CRUD, user management, Hibernate @Filter, method security, exception handling
+- [x] 01-01-PLAN.md — Project scaffold: Maven, Docker Compose, Spring Modulith module structure, application config
+- [x] 01-02-PLAN.md — Shared domain: entities (Outlet, User, Role, AuditRecord), Flyway V1, repositories, DTOs, MapStruct
+- [x] 01-03-PLAN.md — JWT auth: signup, login, refresh, logout, Spring Security filter chain, Redis token revocation
+- [x] 01-04-PLAN.md — Outlet management + RBAC: outlet CRUD, user management, Hibernate @Filter, method security, exception handling
 
 ---
 
@@ -92,6 +92,14 @@ Plans:
 - Low stock alerts based on min/max levels
 - Inventory API endpoints (CRUD for items, movements, opname)
 - Inventory module publishes StockChanged events for consumption by Procurement/CostControl
+
+**Plans:** 4 plans
+
+Plans:
+- [ ] 02-01-PLAN.md — Item master + UoM conversion engine: Item/ItemUnit/UnitConversion entities, Flyway V2, CRUD API, conversion service
+- [ ] 02-02-PLAN.md — Stock movement ledger + balance: StockMovement entity (immutable), Flyway V3, Redis-cached balance, StockChangedEvent, 5 movement types
+- [ ] 02-03-PLAN.md — Stock opname workflow + variance: OpnameSession/OpnameItem entities, Flyway V4, DRAFT→SUBMITTED→APPROVED→ADJUSTED workflow, variance report
+- [ ] 02-04-PLAN.md — Stock transfer + low stock alerts: StockTransfer with in-transit state, Flyway V5, ItemParLevel, LowStockAlert, transfer workflow
 
 ---
 
