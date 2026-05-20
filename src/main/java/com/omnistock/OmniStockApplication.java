@@ -2,12 +2,12 @@ package com.omnistock;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
-import org.springframework.modulith.core.ApplicationModules;
+import org.springframework.modulith.Modulithic;
 import org.springframework.scheduling.annotation.EnableScheduling;
 
 @SpringBootApplication
 @EnableScheduling
-@org.springframework.modulith.EnableModulith
+@Modulithic
 public class OmniStockApplication {
 
     public static void main(String[] args) {
