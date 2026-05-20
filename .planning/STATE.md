@@ -20,7 +20,7 @@ See: `.planning/PROJECT.md` (updated 2026-05-20)
 |-------|------|--------|-------|----------|
 | 1 | Foundation | ● Complete | 4/4 | 100% |
 | 2 | Inventory | ● Complete | 4/4 | 100% |
-| 3 | Procurement | ○ Pending | 0 | 0% |
+| 3 | Procurement | ◐ Planned | 4 | 0% |
 | 4 | Cost Control | ○ Pending | 0 | 0% |
 | 5 | Polish | ○ Pending | 0 | 0% |
 

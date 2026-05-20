@@ -134,6 +134,14 @@ Plans:
 - Procurement API endpoints (suppliers, PRs, POs, goods receipt)
 - Multi-step approval workflow (outlet manager → purchasing manager)
 
+**Plans:** 4 plans
+
+Plans:
+- [ ] 03-01-PLAN.md — Supplier management + item-supplier mapping + price history + GoodsReceivedEvent
+- [ ] 03-02-PLAN.md — Purchase request + approval workflow (draft → submitted → approved/rejected)
+- [ ] 03-03-PLAN.md — Purchase order + PR-to-PO conversion + receipt-tracking status
+- [ ] 03-04-PLAN.md — Goods receipt + cross-module event + PO status auto-update
+
 ---
 
 ### Phase 4: Cost Control Module
