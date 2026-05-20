@@ -103,7 +103,7 @@ Plans:
 
 ---
 
-### Phase 3: Procurement Module
+### Phase 3: Procurement Module (Complete)
 
 **Goal:** Complete procurement workflow from purchase request through PO generation to goods receipt, with supplier management and price history.
 
@@ -137,10 +137,10 @@ Plans:
 **Plans:** 4 plans
 
 Plans:
-- [ ] 03-01-PLAN.md — Supplier management + item-supplier mapping + price history + GoodsReceivedEvent
-- [ ] 03-02-PLAN.md — Purchase request + approval workflow (draft → submitted → approved/rejected)
-- [ ] 03-03-PLAN.md — Purchase order + PR-to-PO conversion + receipt-tracking status
-- [ ] 03-04-PLAN.md — Goods receipt + cross-module event + PO status auto-update
+- [x] 03-01-PLAN.md — Supplier management + item-supplier mapping + price history + GoodsReceivedEvent
+- [x] 03-02-PLAN.md — Purchase request + approval workflow (draft → submitted → approved/rejected)
+- [x] 03-03-PLAN.md — Purchase order + PR-to-PO conversion + receipt-tracking status
+- [x] 03-04-PLAN.md — Goods receipt + cross-module event + PO status auto-update
 
 ---
 
