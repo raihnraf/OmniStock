@@ -166,82 +166,82 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| OUTL-01 | — | Pending |
-| OUTL-02 | — | Pending |
-| OUTL-03 | — | Pending |
-| OUTL-04 | — | Pending |
-| AUTH-01 | — | Pending |
-| AUTH-02 | — | Pending |
-| AUTH-03 | — | Pending |
-| AUTH-04 | — | Pending |
-| AUTH-05 | — | Pending |
-| RBAC-01 | — | Pending |
-| RBAC-02 | — | Pending |
-| RBAC-03 | — | Pending |
-| RBAC-04 | — | Pending |
-| RBAC-05 | — | Pending |
-| RBAC-06 | — | Pending |
-| RBAC-07 | — | Pending |
-| RBAC-08 | — | Pending |
-| AUDT-01 | — | Pending |
-| AUDT-02 | — | Pending |
-| AUDT-03 | — | Pending |
-| AUDT-04 | — | Pending |
-| ITEM-01 | — | Pending |
-| ITEM-02 | — | Pending |
-| ITEM-03 | — | Pending |
-| ITEM-04 | — | Pending |
-| ITEM-05 | — | Pending |
-| STCK-01 | — | Pending |
-| STCK-02 | — | Pending |
-| STCK-03 | — | Pending |
-| STCK-04 | — | Pending |
-| STCK-05 | — | Pending |
-| STCK-06 | — | Pending |
-| STCK-07 | — | Pending |
-| STCK-08 | — | Pending |
-| LOW-01 | — | Pending |
-| LOW-02 | — | Pending |
-| LOW-03 | — | Pending |
-| VRNC-01 | — | Pending |
-| VRNC-02 | — | Pending |
-| VRNC-03 | — | Pending |
-| VRNC-04 | — | Pending |
-| SUPP-01 | — | Pending |
-| SUPP-02 | — | Pending |
-| SUPP-03 | — | Pending |
-| PURQ-01 | — | Pending |
-| PURQ-02 | — | Pending |
-| PURQ-03 | — | Pending |
-| PURQ-04 | — | Pending |
-| PO-01 | — | Pending |
-| PO-02 | — | Pending |
-| PO-03 | — | Pending |
-| PO-04 | — | Pending |
-| RECV-01 | — | Pending |
-| RECV-02 | — | Pending |
-| RECV-03 | — | Pending |
-| RECV-04 | — | Pending |
-| RCPE-01 | — | Pending |
-| RCPE-02 | — | Pending |
-| RCPE-03 | — | Pending |
-| RCPE-04 | — | Pending |
-| RCPE-05 | — | Pending |
-| RCPE-06 | — | Pending |
-| RCPE-07 | — | Pending |
-| THAC-01 | — | Pending |
-| THAC-02 | — | Pending |
-| THAC-03 | — | Pending |
-| THAC-04 | — | Pending |
-| RPT-01 | — | Pending |
-| RPT-02 | — | Pending |
-| RPT-03 | — | Pending |
-| RPT-04 | — | Pending |
+| OUTL-01 | Phase 1 | Pending |
+| OUTL-02 | Phase 1 | Pending |
+| OUTL-03 | Phase 1 | Pending |
+| OUTL-04 | Phase 1 | Pending |
+| AUTH-01 | Phase 1 | Pending |
+| AUTH-02 | Phase 1 | Pending |
+| AUTH-03 | Phase 1 | Pending |
+| AUTH-04 | Phase 1 | Pending |
+| AUTH-05 | Phase 1 | Pending |
+| RBAC-01 | Phase 1 | Pending |
+| RBAC-02 | Phase 1 | Pending |
+| RBAC-03 | Phase 1 | Pending |
+| RBAC-04 | Phase 1 | Pending |
+| RBAC-05 | Phase 1 | Pending |
+| RBAC-06 | Phase 1 | Pending |
+| RBAC-07 | Phase 1 | Pending |
+| RBAC-08 | Phase 1 | Pending |
+| AUDT-01 | Phase 1 | Pending |
+| AUDT-02 | Phase 1 | Pending |
+| AUDT-03 | Phase 1 | Pending |
+| AUDT-04 | Phase 1 | Pending |
+| ITEM-01 | Phase 2 | Pending |
+| ITEM-02 | Phase 2 | Pending |
+| ITEM-03 | Phase 2 | Pending |
+| ITEM-04 | Phase 2 | Pending |
+| ITEM-05 | Phase 2 | Pending |
+| STCK-01 | Phase 2 | Pending |
+| STCK-02 | Phase 2 | Pending |
+| STCK-03 | Phase 2 | Pending |
+| STCK-04 | Phase 2 | Pending |
+| STCK-05 | Phase 2 | Pending |
+| STCK-06 | Phase 2 | Pending |
+| STCK-07 | Phase 2 | Pending |
+| STCK-08 | Phase 2 | Pending |
+| LOW-01 | Phase 2 | Pending |
+| LOW-02 | Phase 2 | Pending |
+| LOW-03 | Phase 2 | Pending |
+| VRNC-01 | Phase 2 | Pending |
+| VRNC-02 | Phase 2 | Pending |
+| VRNC-03 | Phase 2 | Pending |
+| VRNC-04 | Phase 2 | Pending |
+| SUPP-01 | Phase 3 | Pending |
+| SUPP-02 | Phase 3 | Pending |
+| SUPP-03 | Phase 3 | Pending |
+| PURQ-01 | Phase 3 | Pending |
+| PURQ-02 | Phase 3 | Pending |
+| PURQ-03 | Phase 3 | Pending |
+| PURQ-04 | Phase 3 | Pending |
+| PO-01 | Phase 3 | Pending |
+| PO-02 | Phase 3 | Pending |
+| PO-03 | Phase 3 | Pending |
+| PO-04 | Phase 3 | Pending |
+| RECV-01 | Phase 3 | Pending |
+| RECV-02 | Phase 3 | Pending |
+| RECV-03 | Phase 3 | Pending |
+| RECV-04 | Phase 3 | Pending |
+| RCPE-01 | Phase 4 | Pending |
+| RCPE-02 | Phase 4 | Pending |
+| RCPE-03 | Phase 4 | Pending |
+| RCPE-04 | Phase 4 | Pending |
+| RCPE-05 | Phase 4 | Pending |
+| RCPE-06 | Phase 4 | Pending |
+| RCPE-07 | Phase 4 | Pending |
+| THAC-01 | Phase 4 | Pending |
+| THAC-02 | Phase 4 | Pending |
+| THAC-03 | Phase 4 | Pending |
+| THAC-04 | Phase 4 | Pending |
+| RPT-01 | Phase 4 | Pending |
+| RPT-02 | Phase 4 | Pending |
+| RPT-03 | Phase 4 | Pending |
+| RPT-04 | Phase 4 | Pending |
 
 **Coverage:**
 - v1 requirements: 72 total
-- Mapped to phases: 0
-- Unmapped: 72
+- Mapped to phases: 72
+- Unmapped: 0 ✓
 
 ---
 *Requirements defined: 2026-05-20*
