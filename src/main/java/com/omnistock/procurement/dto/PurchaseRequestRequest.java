@@ -1,0 +1,21 @@
+package com.omnistock.procurement.dto;
+
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotNull;
+
+import java.util.List;
+import java.util.UUID;
+
+public record PurchaseRequestRequest(
+    @NotNull(message = "Outlet ID is required")
+    UUID outletId,
+
+    @NotNull(message = "Preferred supplier ID is required")
+    UUID preferredSupplierId,
+
+    String notes,
+
+    @Valid
+    List<PurchaseRequestLineItemRequest> lineItems
+) {
+}
