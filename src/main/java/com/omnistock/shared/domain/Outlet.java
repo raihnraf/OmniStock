@@ -9,7 +9,10 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.Table;
+import org.hibernate.annotations.Filter;
+import org.hibernate.annotations.FilterDef;
 import org.hibernate.annotations.GenericGenerator;
+import org.hibernate.annotations.ParamDef;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
@@ -23,6 +26,8 @@ import java.util.UUID;
 @Entity
 @Table(name = "outlets")
 @EntityListeners(AuditingEntityListener.class)
+@FilterDef(name = "outletScope", parameters = @ParamDef(name = "outletIds", type = java.util.UUID.class))
+@Filter(name = "outletScope", condition = "id IN (:outletIds)")
 public class Outlet {
 
     @Id
