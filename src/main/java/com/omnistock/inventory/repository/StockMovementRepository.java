@@ -1,0 +1,23 @@
+package com.omnistock.inventory.repository;
+
+import com.omnistock.inventory.domain.StockMovement;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+
+import java.math.BigDecimal;
+import java.util.List;
+import java.util.UUID;
+
+public interface StockMovementRepository extends JpaRepository<StockMovement, UUID> {
+
+    @Query("SELECT COALESCE(SUM(sm.quantity), 0) FROM StockMovement sm WHERE sm.item.id = :itemId AND sm.outlet.id = :outletId")
+    BigDecimal sumQuantityByItemIdAndOutletId(@Param("itemId") UUID itemId, @Param("outletId") UUID outletId);
+
+    List<StockMovement> findByItemIdAndOutletIdOrderByCreatedAtDesc(UUID itemId, UUID outletId, Pageable pageable);
+
+    List<StockMovement> findByOutletIdOrderByCreatedAtDesc(UUID outletId, Pageable pageable);
+
+    List<StockMovement> findByReferenceId(UUID referenceId);
+}
