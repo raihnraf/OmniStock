@@ -178,6 +178,14 @@ Plans:
 - Recipe cost caching in Redis with event-driven invalidation
 - Cost control API endpoints (recipes, costing, theoretical vs actual, dashboard)
 
+**Plans:** 4 plans
+
+Plans:
+- [ ] 04-01-PLAN.md — Recipe domain entities, Flyway V10, shared query interfaces, Recipe CRUD + SalesEntry API
+- [ ] 04-02-PLAN.md — Recipe costing engine, Redis caching, event-driven cache invalidation, cost API
+- [ ] 04-03-PLAN.md — Theoretical vs actual analysis, COGS report, variance calculation, recipe audit logging
+- [ ] 04-04-PLAN.md — Dashboard API (daily food cost, top waste, outlet comparison, purchase trends), inventory valuation
+
 ---
 
 ### Phase 5: Polish & Production Readiness
