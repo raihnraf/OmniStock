@@ -1,0 +1,12 @@
+.git
+.gitignore
+.planning
+.planning-idea-backup.md
+target
+*.md
+!README.md
+docker-compose*.yml
+.idea
+.vscode
+*.iml
+.DS_Store
