@@ -28,7 +28,7 @@ import java.util.UUID;
 @Entity
 @Table(name = "stock_movements")
 @EntityListeners(AuditingEntityListener.class)
-@FilterDef(name = "inventoryOutletScope", parameters = @ParamDef(name = "outletIds", type = java.util.UUID.class))
+@FilterDef(name = "inventoryOutletScope", parameters = @ParamDef(name = "outletIds", type = java.util.UUID[].class))
 @Filter(name = "inventoryOutletScope", condition = "outlet_id IN (:outletIds)")
 public class StockMovement {
 
@@ -90,17 +90,18 @@ public class StockMovement {
     }
 
     public static StockMovement stockIn(Item item, Outlet outlet, BigDecimal quantity,
-                                        BigDecimal unitCost, UUID referenceId,
-                                        String referenceType, User createdBy) {
+                                        BigDecimal unitCost, String reason,
+                                        UUID referenceId, String referenceType,
+                                        User createdBy) {
         return new StockMovement(item, outlet, MovementType.STOCK_IN,
-                quantity.abs(), unitCost, referenceId, referenceType, null, createdBy);
+                quantity.abs(), unitCost, referenceId, referenceType, reason, createdBy);
     }
 
     public static StockMovement stockOut(Item item, Outlet outlet, BigDecimal quantity,
                                          String reason, UUID referenceId,
                                          String referenceType, User createdBy) {
         return new StockMovement(item, outlet, MovementType.STOCK_OUT,
-                quantity.negate().abs(), null, referenceId, referenceType, reason, createdBy);
+                quantity.abs().negate(), null, referenceId, referenceType, reason, createdBy);
     }
 
     public static StockMovement adjustment(Item item, Outlet outlet, BigDecimal quantity,
@@ -113,7 +114,7 @@ public class StockMovement {
     public static StockMovement waste(Item item, Outlet outlet, BigDecimal quantity,
                                       String reason, User createdBy) {
         return new StockMovement(item, outlet, MovementType.WASTE,
-                quantity.negate().abs(), null, null, null, reason, createdBy);
+                quantity.abs().negate(), null, null, null, reason, createdBy);
     }
 
     public static StockMovement opname(Item item, Outlet outlet, BigDecimal quantity,
@@ -125,7 +126,7 @@ public class StockMovement {
     public static StockMovement transferOut(Item item, Outlet outlet, BigDecimal quantity,
                                             UUID referenceId, User createdBy) {
         return new StockMovement(item, outlet, MovementType.TRANSFER,
-                quantity.negate().abs(), null, referenceId, "TRANSFER", null, createdBy);
+                quantity.abs().negate(), null, referenceId, "TRANSFER", null, createdBy);
     }
 
     public static StockMovement transferIn(Item item, Outlet outlet, BigDecimal quantity,

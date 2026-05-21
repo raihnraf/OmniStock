@@ -51,7 +51,8 @@ public class StockMovementService {
 
     @Transactional
     public StockMovementResponse recordMovement(UUID itemId, StockMovementRequest request) {
-        Item item = itemRepository.findById(itemId)
+        // Lock the Item row to prevent concurrent stock movements for the same item
+        Item item = itemRepository.findByIdWithLock(itemId)
                 .orElseThrow(() -> new IllegalArgumentException("Item not found: " + itemId));
 
         if (request.quantity().compareTo(BigDecimal.ZERO) == 0) {
@@ -60,6 +61,20 @@ public class StockMovementService {
 
         if (request.movementType() == MovementType.STOCK_IN && request.unitCost() == null) {
             throw new IllegalArgumentException("Unit cost is required for STOCK_IN movements");
+        }
+
+        // Compute the signed quantity as it will be stored by the factory method,
+        // then check if the resulting balance would go negative.
+        BigDecimal signedQuantity = computeSignedQuantity(request.movementType(), request.quantity());
+
+        if (signedQuantity.compareTo(BigDecimal.ZERO) < 0) {
+            BigDecimal currentBalance = stockBalanceService.getBalance(itemId, item.getOutlet().getId());
+            BigDecimal projectedBalance = currentBalance.add(signedQuantity);
+            if (projectedBalance.compareTo(BigDecimal.ZERO) < 0) {
+                throw new IllegalArgumentException(
+                        "Insufficient stock for " + item.getName() + ". Current balance: " + currentBalance +
+                        ", attempting to decrease by: " + signedQuantity.abs() + ", would result in: " + projectedBalance);
+            }
         }
 
         StockMovement movement = createMovement(item, request);
@@ -139,7 +154,7 @@ public class StockMovementService {
         return switch (request.movementType()) {
             case STOCK_IN -> StockMovement.stockIn(
                     item, item.getOutlet(), request.quantity(), request.unitCost(),
-                    request.referenceId(), request.referenceType(), null);
+                    request.reason(), request.referenceId(), request.referenceType(), null);
             case STOCK_OUT -> StockMovement.stockOut(
                     item, item.getOutlet(), request.quantity(), request.reason(),
                     request.referenceId(), request.referenceType(), null);
@@ -150,8 +165,25 @@ public class StockMovementService {
                     item, item.getOutlet(), request.quantity(), request.reason(), null);
             case OPNAME -> StockMovement.opname(
                     item, item.getOutlet(), request.quantity(), request.referenceId(), null);
-            case TRANSFER -> throw new IllegalArgumentException(
-                    "Use transferIn/transferOut factory methods for TRANSFER movements");
+            case TRANSFER -> {
+                // TransferService sends signed quantities: negative for transfer-out, positive for transfer-in
+                if (request.quantity().compareTo(BigDecimal.ZERO) < 0) {
+                    yield StockMovement.transferOut(
+                            item, item.getOutlet(), request.quantity().abs(), request.referenceId(), null);
+                } else {
+                    yield StockMovement.transferIn(
+                            item, item.getOutlet(), request.quantity(), request.unitCost(), request.referenceId(), null);
+                }
+            }
+        };
+    }
+
+    private BigDecimal computeSignedQuantity(MovementType type, BigDecimal requestQuantity) {
+        return switch (type) {
+            case STOCK_IN -> requestQuantity.abs();
+            case STOCK_OUT, WASTE -> requestQuantity.abs().negate();
+            case TRANSFER -> requestQuantity; // TransferService already sends signed: negative=out, positive=in
+            case ADJUSTMENT, OPNAME -> requestQuantity; // Can be positive or negative
         };
     }
 
