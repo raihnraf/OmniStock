@@ -40,7 +40,7 @@ public class SupplierController {
     }
 
     @PostMapping
-    @PreAuthorize("hasAnyRole('ROLE_ADMIN', 'ROLE_PURCHASING_MANAGER')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'PURCHASING_MANAGER')")
     @Operation(summary = "Create a new supplier")
     @ApiResponses({
             @ApiResponse(responseCode = "201", description = "Supplier created"),
@@ -55,7 +55,7 @@ public class SupplierController {
     }
 
     @PutMapping("/{id}")
-    @PreAuthorize("hasAnyRole('ROLE_ADMIN', 'ROLE_PURCHASING_MANAGER')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'PURCHASING_MANAGER')")
     @Operation(summary = "Update an existing supplier")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Supplier updated"),
@@ -70,7 +70,7 @@ public class SupplierController {
     }
 
     @DeleteMapping("/{id}/deactivate")
-    @PreAuthorize("hasAnyRole('ROLE_ADMIN', 'ROLE_PURCHASING_MANAGER')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'PURCHASING_MANAGER')")
     @Operation(summary = "Deactivate a supplier")
     @ApiResponses({
             @ApiResponse(responseCode = "204", description = "Supplier deactivated"),
@@ -84,7 +84,7 @@ public class SupplierController {
     }
 
     @GetMapping
-    @PreAuthorize("hasAnyRole('ROLE_ADMIN', 'ROLE_PURCHASING_MANAGER', 'ROLE_COST_CONTROL', 'ROLE_FINANCE')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'PURCHASING_MANAGER', 'COST_CONTROL', 'FINANCE')")
     @Operation(summary = "List all active suppliers")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "List of active suppliers"),
@@ -95,7 +95,7 @@ public class SupplierController {
     }
 
     @GetMapping("/{id}")
-    @PreAuthorize("hasAnyRole('ROLE_ADMIN', 'ROLE_PURCHASING_MANAGER', 'ROLE_COST_CONTROL', 'ROLE_FINANCE')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'PURCHASING_MANAGER', 'COST_CONTROL', 'FINANCE')")
     @Operation(summary = "Get a supplier by ID")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Supplier found"),
@@ -108,7 +108,7 @@ public class SupplierController {
     }
 
     @PostMapping("/{supplierId}/items")
-    @PreAuthorize("hasAnyRole('ROLE_ADMIN', 'ROLE_PURCHASING_MANAGER')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'PURCHASING_MANAGER')")
     @Operation(summary = "Map an item to a supplier with price")
     @ApiResponses({
             @ApiResponse(responseCode = "201", description = "Item-supplier mapping created"),
@@ -129,7 +129,7 @@ public class SupplierController {
     }
 
     @DeleteMapping("/items/{id}")
-    @PreAuthorize("hasAnyRole('ROLE_ADMIN', 'ROLE_PURCHASING_MANAGER')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'PURCHASING_MANAGER')")
     @Operation(summary = "Remove an item-supplier mapping")
     @ApiResponses({
             @ApiResponse(responseCode = "204", description = "Mapping removed"),
@@ -143,7 +143,7 @@ public class SupplierController {
     }
 
     @GetMapping("/items")
-    @PreAuthorize("hasAnyRole('ROLE_ADMIN', 'ROLE_PURCHASING_MANAGER', 'ROLE_COST_CONTROL', 'ROLE_FINANCE')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'PURCHASING_MANAGER', 'COST_CONTROL', 'FINANCE')")
     @Operation(summary = "Get suppliers for a specific item")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "List of item suppliers"),
@@ -155,7 +155,7 @@ public class SupplierController {
     }
 
     @GetMapping("/{supplierId}/items")
-    @PreAuthorize("hasAnyRole('ROLE_ADMIN', 'ROLE_PURCHASING_MANAGER', 'ROLE_COST_CONTROL', 'ROLE_FINANCE')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'PURCHASING_MANAGER', 'COST_CONTROL', 'FINANCE')")
     @Operation(summary = "Get items supplied by a specific supplier")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "List of supplier items"),
@@ -167,7 +167,7 @@ public class SupplierController {
     }
 
     @GetMapping("/items/{itemId}/price-history")
-    @PreAuthorize("hasAnyRole('ROLE_ADMIN', 'ROLE_PURCHASING_MANAGER', 'ROLE_COST_CONTROL', 'ROLE_FINANCE')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'PURCHASING_MANAGER', 'COST_CONTROL', 'FINANCE')")
     @Operation(summary = "Get price history for an item-supplier pair")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Price history"),
