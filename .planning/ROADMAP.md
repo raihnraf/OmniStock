@@ -96,10 +96,10 @@ Plans:
 **Plans:** 4 plans
 
 Plans:
-- [ ] 02-01-PLAN.md — Item master + UoM conversion engine: Item/ItemUnit/UnitConversion entities, Flyway V2, CRUD API, conversion service
-- [ ] 02-02-PLAN.md — Stock movement ledger + balance: StockMovement entity (immutable), Flyway V3, Redis-cached balance, StockChangedEvent, 5 movement types
-- [ ] 02-03-PLAN.md — Stock opname workflow + variance: OpnameSession/OpnameItem entities, Flyway V4, DRAFT→SUBMITTED→APPROVED→ADJUSTED workflow, variance report
-- [ ] 02-04-PLAN.md — Stock transfer + low stock alerts: StockTransfer with in-transit state, Flyway V5, ItemParLevel, LowStockAlert, transfer workflow
+- [x] 02-01-PLAN.md — Item master + UoM conversion engine: Item/ItemUnit/UnitConversion entities, Flyway V2, CRUD API, conversion service
+- [x] 02-02-PLAN.md — Stock movement ledger + balance: StockMovement entity (immutable), Flyway V3, Redis-cached balance, StockChangedEvent, 5 movement types
+- [x] 02-03-PLAN.md — Stock opname workflow + variance: OpnameSession/OpnameItem entities, Flyway V4, DRAFT→SUBMITTED→APPROVED→ADJUSTED workflow, variance report
+- [x] 02-04-PLAN.md — Stock transfer + low stock alerts: StockTransfer with in-transit state, Flyway V5, ItemParLevel, LowStockAlert, transfer workflow
 
 ---
 
@@ -181,10 +181,10 @@ Plans:
 **Plans:** 4 plans
 
 Plans:
-- [ ] 04-01-PLAN.md — Recipe domain entities, Flyway V10, shared query interfaces, Recipe CRUD + SalesEntry API
-- [ ] 04-02-PLAN.md — Recipe costing engine, Redis caching, event-driven cache invalidation, cost API
-- [ ] 04-03-PLAN.md — Theoretical vs actual analysis, COGS report, variance calculation, recipe audit logging
-- [ ] 04-04-PLAN.md — Dashboard API (daily food cost, top waste, outlet comparison, purchase trends), inventory valuation
+- [x] 04-01-PLAN.md — Recipe domain entities, Flyway V10, shared query interfaces, Recipe CRUD + SalesEntry API
+- [x] 04-02-PLAN.md — Recipe costing engine, Redis caching, event-driven cache invalidation, cost API
+- [x] 04-03-PLAN.md — Theoretical vs actual analysis, COGS report, variance calculation, recipe audit logging
+- [x] 04-04-PLAN.md — Dashboard API (daily food cost, top waste, outlet comparison, purchase trends), inventory valuation
 
 ---
 
@@ -219,6 +219,14 @@ Plans:
 - Production-ready application.yml (profiles: dev, prod)
 - Docker Compose production override
 - README with setup and run instructions
+
+**Plans:** 4 plans
+
+Plans:
+- [ ] 05-01-PLAN.md — JWT RS256 migration, refresh token rotation, production keypair config
+- [ ] 05-02-PLAN.md — Rate limiting on auth endpoints, CORS configuration
+- [ ] 05-03-PLAN.md — Testcontainers integration tests for all modules (auth, inventory, procurement, cost control)
+- [ ] 05-04-PLAN.md — Multi-stage Dockerfile, event cleanup scheduler, Springdoc review, README, docker-compose prod
 
 ---
 
