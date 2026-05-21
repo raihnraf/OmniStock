@@ -55,3 +55,10 @@ jwt:
 
 server:
   port: 8080
+
+rate-limit:
+  max-attempts: 5
+  window-seconds: 60
+
+cors:
+  allowed-origins: "*"
