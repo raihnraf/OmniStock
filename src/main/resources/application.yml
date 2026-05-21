@@ -62,3 +62,6 @@ rate-limit:
 
 cors:
   allowed-origins: "*"
+
+event-cleanup:
+  cron: "0 0 2 * * *"
