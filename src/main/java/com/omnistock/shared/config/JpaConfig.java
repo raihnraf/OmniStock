@@ -6,6 +6,11 @@ import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 
 @Configuration
 @EnableJpaAuditing
-@EnableJpaRepositories(basePackages = "com.omnistock.shared.repository")
+@EnableJpaRepositories(basePackages = {
+    "com.omnistock.shared.repository",
+    "com.omnistock.inventory.repository",
+    "com.omnistock.costcontrol.repository",
+    "com.omnistock.procurement.repository"
+})
 public class JpaConfig {
 }

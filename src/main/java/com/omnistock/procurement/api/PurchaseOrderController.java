@@ -36,7 +36,7 @@ public class PurchaseOrderController {
     }
 
     @PostMapping("/from-pr/{prId}")
-    @PreAuthorize("hasAnyRole('ROLE_ADMIN', 'ROLE_PURCHASING_MANAGER')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'PURCHASING_MANAGER')")
     @Operation(summary = "Create PO from an approved purchase request")
     @ApiResponses({
             @ApiResponse(responseCode = "201", description = "PO created"),
@@ -51,7 +51,7 @@ public class PurchaseOrderController {
     }
 
     @PostMapping
-    @PreAuthorize("hasAnyRole('ROLE_ADMIN', 'ROLE_PURCHASING_MANAGER')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'PURCHASING_MANAGER')")
     @Operation(summary = "Create a direct PO without PR")
     @ApiResponses({
             @ApiResponse(responseCode = "201", description = "PO created"),
@@ -65,7 +65,7 @@ public class PurchaseOrderController {
     }
 
     @PostMapping("/{id}/issue")
-    @PreAuthorize("hasAnyRole('ROLE_ADMIN', 'ROLE_PURCHASING_MANAGER')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'PURCHASING_MANAGER')")
     @Operation(summary = "Issue a draft PO to supplier")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "PO issued"),
@@ -79,7 +79,7 @@ public class PurchaseOrderController {
     }
 
     @GetMapping("/{id}")
-    @PreAuthorize("hasAnyRole('ROLE_ADMIN', 'ROLE_PURCHASING_MANAGER', 'ROLE_OUTLET_MANAGER', 'ROLE_COST_CONTROL', 'ROLE_FINANCE')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'PURCHASING_MANAGER', 'OUTLET_MANAGER', 'COST_CONTROL', 'FINANCE')")
     @Operation(summary = "Get a purchase order by ID")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "PO found"),
@@ -92,7 +92,7 @@ public class PurchaseOrderController {
     }
 
     @GetMapping
-    @PreAuthorize("hasAnyRole('ROLE_ADMIN', 'ROLE_PURCHASING_MANAGER', 'ROLE_OUTLET_MANAGER', 'ROLE_COST_CONTROL', 'ROLE_FINANCE')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'PURCHASING_MANAGER', 'OUTLET_MANAGER', 'COST_CONTROL', 'FINANCE')")
     @Operation(summary = "List purchase orders by outlet or supplier")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "List of POs"),
@@ -113,7 +113,7 @@ public class PurchaseOrderController {
     }
 
     @GetMapping("/{id}/line-items")
-    @PreAuthorize("hasAnyRole('ROLE_ADMIN', 'ROLE_PURCHASING_MANAGER', 'ROLE_OUTLET_MANAGER', 'ROLE_COST_CONTROL', 'ROLE_FINANCE')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'PURCHASING_MANAGER', 'OUTLET_MANAGER', 'COST_CONTROL', 'FINANCE')")
     @Operation(summary = "Get line items for a purchase order")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "List of line items"),

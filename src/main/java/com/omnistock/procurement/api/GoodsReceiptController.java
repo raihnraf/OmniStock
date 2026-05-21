@@ -4,6 +4,7 @@ import com.omnistock.procurement.dto.GoodsReceiptLineItemResponse;
 import com.omnistock.procurement.dto.GoodsReceiptRequest;
 import com.omnistock.procurement.dto.GoodsReceiptResponse;
 import com.omnistock.procurement.service.GoodsReceiptService;
+import com.omnistock.shared.repository.UserRepository;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -13,6 +14,8 @@ import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -30,13 +33,15 @@ import java.util.UUID;
 public class GoodsReceiptController {
 
     private final GoodsReceiptService goodsReceiptService;
+    private final UserRepository userRepository;
 
-    public GoodsReceiptController(GoodsReceiptService goodsReceiptService) {
+    public GoodsReceiptController(GoodsReceiptService goodsReceiptService, UserRepository userRepository) {
         this.goodsReceiptService = goodsReceiptService;
+        this.userRepository = userRepository;
     }
 
     @PostMapping
-    @PreAuthorize("hasAnyRole('ROLE_ADMIN', 'ROLE_PURCHASING_MANAGER', 'ROLE_STAFF')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'PURCHASING_MANAGER', 'STAFF')")
     @Operation(summary = "Receive goods against a purchase order")
     @ApiResponses({
             @ApiResponse(responseCode = "201", description = "Goods receipt created"),
@@ -47,14 +52,19 @@ public class GoodsReceiptController {
     })
     public ResponseEntity<GoodsReceiptResponse> receiveGoods(
             @Parameter(description = "Goods receipt details") @Valid @RequestBody GoodsReceiptRequest request) {
-        // Get receiver from security context (simplified — use a placeholder ID)
-        String receiverId = "system";
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        String receiverId = "00000000-0000-0000-0000-000000000000";
+        if (auth != null && auth.getName() != null) {
+            receiverId = userRepository.findByEmailAndIsActiveTrue(auth.getName())
+                    .map(u -> u.getId().toString())
+                    .orElse(receiverId);
+        }
         GoodsReceiptResponse response = goodsReceiptService.receiveGoods(request, receiverId);
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
     @GetMapping("/{id}")
-    @PreAuthorize("hasAnyRole('ROLE_ADMIN', 'ROLE_PURCHASING_MANAGER', 'ROLE_OUTLET_MANAGER', 'ROLE_COST_CONTROL', 'ROLE_FINANCE')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'PURCHASING_MANAGER', 'OUTLET_MANAGER', 'COST_CONTROL', 'FINANCE')")
     @Operation(summary = "Get a goods receipt by ID")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Goods receipt found"),
@@ -67,7 +77,7 @@ public class GoodsReceiptController {
     }
 
     @GetMapping
-    @PreAuthorize("hasAnyRole('ROLE_ADMIN', 'ROLE_PURCHASING_MANAGER', 'ROLE_OUTLET_MANAGER', 'ROLE_COST_CONTROL', 'ROLE_FINANCE')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'PURCHASING_MANAGER', 'OUTLET_MANAGER', 'COST_CONTROL', 'FINANCE')")
     @Operation(summary = "List goods receipts by PO or outlet")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "List of goods receipts"),
@@ -88,7 +98,7 @@ public class GoodsReceiptController {
     }
 
     @GetMapping("/{id}/line-items")
-    @PreAuthorize("hasAnyRole('ROLE_ADMIN', 'ROLE_PURCHASING_MANAGER', 'ROLE_OUTLET_MANAGER', 'ROLE_COST_CONTROL', 'ROLE_FINANCE')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'PURCHASING_MANAGER', 'OUTLET_MANAGER', 'COST_CONTROL', 'FINANCE')")
     @Operation(summary = "Get line items for a goods receipt")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "List of line items"),

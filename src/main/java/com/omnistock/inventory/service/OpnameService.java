@@ -33,6 +33,7 @@ public class OpnameService {
     private final OutletRepository outletRepository;
     private final StockBalanceService stockBalanceService;
     private final StockMovementService stockMovementService;
+    private final com.omnistock.shared.service.IngredientCostQueryService ingredientCostQueryService;
     private final OpnameMapper opnameMapper;
 
     public OpnameService(OpnameSessionRepository opnameSessionRepository,
@@ -41,6 +42,7 @@ public class OpnameService {
                          OutletRepository outletRepository,
                          StockBalanceService stockBalanceService,
                          StockMovementService stockMovementService,
+                         com.omnistock.shared.service.IngredientCostQueryService ingredientCostQueryService,
                          OpnameMapper opnameMapper) {
         this.opnameSessionRepository = opnameSessionRepository;
         this.opnameItemRepository = opnameItemRepository;
@@ -48,6 +50,7 @@ public class OpnameService {
         this.outletRepository = outletRepository;
         this.stockBalanceService = stockBalanceService;
         this.stockMovementService = stockMovementService;
+        this.ingredientCostQueryService = ingredientCostQueryService;
         this.opnameMapper = opnameMapper;
     }
 
@@ -75,16 +78,17 @@ public class OpnameService {
                 .orElseThrow(() -> new IllegalArgumentException("Item not found: " + request.itemId()));
 
         BigDecimal systemQty = stockBalanceService.getBalance(item.getId(), session.getOutlet().getId());
+        BigDecimal unitCost = ingredientCostQueryService.getWeightedAverageCost(item.getId(), session.getOutlet().getId());
 
         OpnameItem opnameItem;
-        var existing = opnameItemRepository.findByOpnameSessionIdAndItemId(sessionId, request.itemId());
+        var existing = opnameItemRepository.findBySessionAndItem(sessionId, request.itemId());
         if (existing.isPresent()) {
             opnameItem = existing.get();
             opnameItem.updatePhysicalQuantity(request.physicalQuantity());
             opnameItem.setNotes(request.notes());
         } else {
             opnameItem = OpnameItem.create(session, item, systemQty, request.physicalQuantity(),
-                    BigDecimal.ZERO, null);
+                    unitCost, null);
             opnameItem.setNotes(request.notes());
         }
 
@@ -100,7 +104,7 @@ public class OpnameService {
         session.submit(null);
         session = opnameSessionRepository.save(session);
 
-        int itemCount = opnameItemRepository.findByOpnameSessionId(sessionId).size();
+        int itemCount = opnameItemRepository.findBySession(sessionId).size();
         return toSessionResponse(session, itemCount);
     }
 
@@ -115,7 +119,7 @@ public class OpnameService {
 
         session.approve(null);
 
-        List<OpnameItem> items = opnameItemRepository.findByOpnameSessionId(sessionId);
+        List<OpnameItem> items = opnameItemRepository.findBySession(sessionId);
         for (OpnameItem item : items) {
             if (item.getVariance().compareTo(BigDecimal.ZERO) != 0) {
                 var movementRequest = new com.omnistock.inventory.dto.StockMovementRequest(
@@ -145,7 +149,7 @@ public class OpnameService {
         session.cancel(null);
         session = opnameSessionRepository.save(session);
 
-        int itemCount = opnameItemRepository.findByOpnameSessionId(sessionId).size();
+        int itemCount = opnameItemRepository.findBySession(sessionId).size();
         return toSessionResponse(session, itemCount);
     }
 
@@ -154,7 +158,7 @@ public class OpnameService {
         PageRequest pageRequest = PageRequest.of(page, size, Sort.by("createdAt").descending());
         List<OpnameSession> sessions = opnameSessionRepository.findByOutletIdOrderByCreatedAtDesc(outletId, pageRequest);
         return sessions.stream()
-                .map(s -> toSessionResponse(s, opnameItemRepository.findByOpnameSessionId(s.getId()).size()))
+                .map(s -> toSessionResponse(s, opnameItemRepository.findBySession(s.getId()).size()))
                 .toList();
     }
 
@@ -162,7 +166,7 @@ public class OpnameService {
     public OpnameSessionResponse getSession(UUID sessionId) {
         OpnameSession session = opnameSessionRepository.findById(sessionId)
                 .orElseThrow(() -> new IllegalArgumentException("Opname session not found: " + sessionId));
-        int itemCount = opnameItemRepository.findByOpnameSessionId(sessionId).size();
+        int itemCount = opnameItemRepository.findBySession(sessionId).size();
         return toSessionResponse(session, itemCount);
     }
 
@@ -171,7 +175,7 @@ public class OpnameService {
         opnameSessionRepository.findById(sessionId)
                 .orElseThrow(() -> new IllegalArgumentException("Opname session not found: " + sessionId));
 
-        return opnameItemRepository.findByOpnameSessionId(sessionId).stream()
+        return opnameItemRepository.findBySession(sessionId).stream()
                 .map(opnameMapper::toResponse)
                 .toList();
     }

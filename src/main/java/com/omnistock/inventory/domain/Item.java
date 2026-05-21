@@ -27,7 +27,7 @@ import java.util.UUID;
 @Entity
 @Table(name = "items")
 @EntityListeners(AuditingEntityListener.class)
-@FilterDef(name = "inventoryOutletScope", parameters = @ParamDef(name = "outletIds", type = java.util.UUID.class))
+@FilterDef(name = "inventoryOutletScope", parameters = @ParamDef(name = "outletIds", type = java.util.UUID[].class))
 @Filter(name = "inventoryOutletScope", condition = "outlet_id IN (:outletIds)")
 public class Item {
 

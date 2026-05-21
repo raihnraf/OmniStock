@@ -16,17 +16,15 @@ import com.omnistock.shared.domain.AuditRecord;
 import com.omnistock.shared.domain.User;
 import com.omnistock.shared.repository.AuditRecordRepository;
 import com.omnistock.shared.repository.UserRepository;
+import com.omnistock.shared.service.BusinessNumberGenerator;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
-import java.util.concurrent.atomic.AtomicLong;
 
 @Service
 public class PurchaseRequestService {
@@ -37,21 +35,22 @@ public class PurchaseRequestService {
     private final AuditRecordRepository auditRecordRepository;
     private final UserRepository userRepository;
     private final PurchaseRequestMapper purchaseRequestMapper;
-
-    private final AtomicLong sequenceCounter = new AtomicLong(0);
+    private final BusinessNumberGenerator businessNumberGenerator;
 
     public PurchaseRequestService(PurchaseRequestRepository purchaseRequestRepository,
                                   PurchaseRequestLineItemRepository purchaseRequestLineItemRepository,
                                   SupplierRepository supplierRepository,
                                   AuditRecordRepository auditRecordRepository,
                                   UserRepository userRepository,
-                                  PurchaseRequestMapper purchaseRequestMapper) {
+                                  PurchaseRequestMapper purchaseRequestMapper,
+                                  BusinessNumberGenerator businessNumberGenerator) {
         this.purchaseRequestRepository = purchaseRequestRepository;
         this.purchaseRequestLineItemRepository = purchaseRequestLineItemRepository;
         this.supplierRepository = supplierRepository;
         this.auditRecordRepository = auditRecordRepository;
         this.userRepository = userRepository;
         this.purchaseRequestMapper = purchaseRequestMapper;
+        this.businessNumberGenerator = businessNumberGenerator;
     }
 
     @Transactional
@@ -180,9 +179,7 @@ public class PurchaseRequestService {
     }
 
     private String generatePRNumber() {
-        String date = LocalDate.now().format(DateTimeFormatter.ofPattern("yyyyMMdd"));
-        long seq = sequenceCounter.incrementAndGet();
-        return String.format("PR-%s-%04d", date, seq);
+        return businessNumberGenerator.generate("PR");
     }
 
     private PurchaseRequestResponse toResponseWithDetails(PurchaseRequest pr) {

@@ -11,6 +11,8 @@ public interface OutletRepository extends JpaRepository<Outlet, UUID> {
 
     Optional<Outlet> findByCode(String code);
 
+    Optional<Outlet> findByIdAndIsActiveTrue(UUID id);
+
     List<Outlet> findByIsActiveTrue();
 
     List<Outlet> findAllByIsActiveTrueOrderByCreatedAtDesc();

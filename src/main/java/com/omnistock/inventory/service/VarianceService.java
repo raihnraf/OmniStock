@@ -40,7 +40,7 @@ public class VarianceService {
             throw new IllegalStateException("Variance report only available for APPROVED or ADJUSTED sessions");
         }
 
-        List<OpnameItem> items = opnameItemRepository.findByOpnameSessionIdOrderByVarianceValueAsc(sessionId);
+        List<OpnameItem> items = opnameItemRepository.findBySessionOrderByVarianceValueAsc(sessionId);
 
         List<VarianceItemResponse> itemResponses = items.stream()
                 .map(this::toVarianceItemResponse)
@@ -68,7 +68,7 @@ public class VarianceService {
                 .findByOutletIdAndStatusOrderByCreatedAtDesc(outletId, OpnameStatus.ADJUSTED);
 
         return sessions.stream()
-                .flatMap(s -> opnameItemRepository.findByOpnameSessionId(s.getId()).stream())
+                .flatMap(s -> opnameItemRepository.findBySession(s.getId()).stream())
                 .map(this::toVarianceItemResponse)
                 .sorted((a, b) -> {
                     BigDecimal va = a.varianceValue() != null ? a.varianceValue().abs() : BigDecimal.ZERO;

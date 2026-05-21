@@ -32,7 +32,7 @@ import java.util.UUID;
 @Entity
 @Table(name = "stock_transfers")
 @EntityListeners(AuditingEntityListener.class)
-@FilterDef(name = "inventoryOutletScope", parameters = @ParamDef(name = "outletIds", type = java.util.UUID.class))
+@FilterDef(name = "inventoryOutletScope", parameters = @ParamDef(name = "outletIds", type = java.util.UUID[].class))
 @Filter(name = "inventoryOutletScope", condition = "source_outlet_id IN (:outletIds) OR destination_outlet_id IN (:outletIds)")
 public class StockTransfer {
 

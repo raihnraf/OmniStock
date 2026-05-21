@@ -42,14 +42,12 @@ class AuthIntegrationTest {
         registry.add("spring.data.redis.port", () -> redis.getMappedPort(6379));
     }
 
-    @Autowired
-    private RestClient.Builder restClientBuilder;
 
     @LocalServerPort
     private int port;
 
     private RestClient restClient() {
-        return restClientBuilder.baseUrl("http://localhost:" + port).build();
+        return RestClient.create("http://localhost:" + port);
     }
 
     @Test

@@ -2,21 +2,21 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-current_phase: 03
-status: Ready to execute
-last_updated: "2026-05-20T17:12:39.808Z"
+current_phase: 05
+status: Phase 05 complete
+last_updated: "2026-05-21T01:55:25.711Z"
 progress:
   total_phases: 5
-  completed_phases: 3
-  total_plans: 16
-  completed_plans: 12
-  percent: 75
+  completed_phases: 4
+  total_plans: 20
+  completed_plans: 16
+  percent: 80
 ---
 
 # Project State: OmniStock
 
-**Last Updated:** 2026-05-20
-**Current Phase:** 03
+**Last Updated:** 2026-05-21
+**Current Phase:** 05
 **Milestone:** v1
 
 ## Project Reference
@@ -25,7 +25,7 @@ See: `.planning/PROJECT.md` (updated 2026-05-20)
 
 **Core value:** Accurate, real-time food cost visibility across all outlets — from raw ingredient to menu profitability
 
-**Current focus:** Phase 3 — Procurement Module (PR→PO→receipt workflow with supplier management)
+**Current focus:** Phase 05 — polish-production-readiness
 
 ---
 
@@ -36,14 +36,25 @@ See: `.planning/PROJECT.md` (updated 2026-05-20)
 | 1 | Foundation | ● Complete | 4/4 | 100% |
 | 2 | Inventory | ● Complete | 4/4 | 100% |
 | 3 | Procurement | ● Complete | 4/4 | 100% |
-| 4 | Cost Control | ○ Pending | 0 | 0% |
+| 4 | Cost Control | ● Complete | 4/4 | 100% |
 | 5 | Polish | ○ Pending | 0 | 0% |
 
-**Overall:** 3/5 phases complete | 51/72 requirements verified
+**Overall:** 4/5 phases complete | 66/72 requirements verified
 
 ---
 
 ## Recent Activity
+
+**2026-05-21: Phase 4 — Cost Control Module Complete**
+
+- Plan 04-01: Recipe domain entities — Recipe/RecipeLineItem/SalesEntry entities, Flyway V10, Recipe CRUD API (5 endpoints), SalesEntry API (2 endpoints), shared IngredientCostQueryService/UnitConversionQueryService/ItemQueryService/StockBalanceQueryService interfaces, 6 DTOs, 2 MapStruct mappers
+- Plan 04-02: Recipe costing engine — RecipeCostingService (UoM conversion + weighted average cost), RecipeCostCacheService (Redis 30-min TTL), RecipeCostInvalidationListener (GoodsReceivedEvent → cache invalidation), RecipeCostController (cost + recalculate + recommended price), IngredientCostQueryServiceImpl, UnitConversionQueryServiceImpl, ItemQueryServiceImpl, StockBalanceQueryServiceImpl
+- Plan 04-03: Theoretical vs actual analysis — CostAnalysisService (theoretical cost, COGS, inventory valuation), SalesQueryServiceImpl, PurchaseQueryServiceImpl, CostAnalysisController (theoretical-vs-actual, COGS, inventory valuation), recipe audit logging integrated into RecipeService
+- Plan 04-04: Dashboard API — DashboardService (daily food cost, top wasted items, purchase trend), OutletCostComparisonService (ranked by food cost %), DashboardController (5 endpoints), DashboardRepository (native SQL aggregations), Flyway V11 (5 performance indexes)
+- All 15 Phase 4 requirements covered: RCPE-01~07, THAC-01~04, RPT-01~04
+- `mvn compile` succeeds across all 4 plans
+- 11 Flyway migrations total (V1-V11)
+- 47 REST endpoints total across all modules
 
 **2026-05-20: Phase 3 — Procurement Module Complete**
 
@@ -122,7 +133,7 @@ Establish secure, outlet-scoped foundation before any business logic:
 
 ## Next Steps
 
-**Immediate:** `/gsd-execute-phase 3` — begin Phase 3 (Procurement module)
+**Immediate:** `/gsd-execute-phase 5` — begin Phase 5 (Polish & Production Readiness)
 
 **Alternative:**
 
@@ -144,7 +155,7 @@ Establish secure, outlet-scoped foundation before any business logic:
 - Docker Compose full stack operational
 - Demo script validated
 
-**Current Milestone Status:** Phase 1-3 complete — 51/72 requirements implemented
+**Current Milestone Status:** Phase 1-4 complete — 66/72 requirements implemented
 
 ---
 

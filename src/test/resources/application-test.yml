@@ -12,12 +12,12 @@ spring:
       port: 6379
 
   flyway:
-    enabled: true
+    enabled: false
     locations: classpath:db/migration
 
   jpa:
     hibernate:
-      ddl-auto: validate
+      ddl-auto: create-drop
     open-in-view: false
 
   modulith:
@@ -27,3 +27,13 @@ logging:
   level:
     root: WARN
     com.omnistock: DEBUG
+    org.springframework.security: DEBUG
+
+jwt:
+  # Test RSA key pair (generated for testing only - DO NOT USE IN PRODUCTION)
+  access-token-expiration: 900000  # 15 minutes
+  refresh-token-expiration: 604800000  # 7 days
+  private-key: "-----BEGIN PRIVATE KEY-----MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQDBwObYb5mUHF80y6hcR/eHLzC6nJgwwEnZJMG01gtxgSBhJ3DDJCaF4vDDgqvbyJZZqwcc0ZQ5z+vTZEyCHOyvZd7bMzncltSDm1P02QD6Q9ErOdYuCAqNhd2oXxfFhR9zQz/VVDZzS4Vr0xI5sgQbMnKdIyHe4w3H2SIvYUPrk14sHXKCRNvpehA60r9t1Ae6/9hPxMimw2/gKPytvuFhDK/Lie17FX0af8N/2N5io36LoZ+XLu3Pkj3AZBfvgIrkWmkkH19jvQR98NDT+tdVw0iunBMUMs1Ihy374VOyw8SeLdq47IgAScM1anxjtLCeo6uZIKrOZfm1IcZX6kRLAgMBAAECggEASmvi/52WOxrOwwO7Dn8iJ83LhNJjbs5dT0fcE67nxFhZ7Jduq7X2ChVKb36ArrIUdirIV5x0t+QSbCcpcAzWKOUTPdUmU4Gn7Uk7bV/xDTABZv4XM6UpEIUrx+GGyvrAQtDA8xsesxh+DhWL+ZdUFnJBLfRxrSA/idTwWYydvx03bHF15SoJ/5CLKkO2fhR1exH3yY8w86lh+sVkT4ZIdiwFy6WZrxXR/8tZodEItM7uYSvzHeDq6GUcBs83RvAECHA7fRjE8iy1TIvuTArb6i2kC35iVzV2F2ovcZFmYOU24/1EVvwj9cFY536r9Cs6VuxA2Tx1oSTGFHWOa3ukoQKBgQDtcvgA2HT+Y66zPSOeRfX47EMTIpENsA/PV1UKkA9TeeUVnDnIcs5vOhQBYkRytvt5klbU7bwBSUZ9HnnEE7O7/wzO9WZBVg1Y7m1v190JH2Y3WkLEZ2vqUU68YNFP1wWV0/ShjSTY3emR2R3RE/kDujDxE8ttJnLyiYC8oTpjUQKBgQDQ5AMt2I1f6VRE/howCTd2p4dmxthSDijbI/Y3cXJqJu8E0RPI2Q4K3DUH+qu79hoHeXd+kHjTERxzAjBQZjx198dVXH51ZAo/BxsM3KkB/ucmCyyNb5FkLAyDLmwKYl9fn1YsQ2D7S7EbFzYbv5t5IKBACwUOAVYT8OxqnALu2wKBgCRmzqxagr0JDRw/UDmQYiASIEpLr08Y4aOYsNnYsfDLLBp/A8C+EPWuQqjfpryrXqwJijREaeEMmbjOtj4gAxrcA9uqdU2o4ozyqGZQAnvGi4YK2VeAv2OBqX9pnE0QGrQYdVVa7P4uLwOD9HU8CZ3Pqnca4MHP9ilGeSzxzqCxAoGAUwMJsGJqbD8RWgmQ5p4DCIgy6skCljlCSzPTWN0glsa6HbPopNx9FBvGh1E6hgua9HV04zsOiPI32Ax6nrjCNi8ta+LB7my/FaUBPu9ByqU9voSaQ+qeYKyQnGEKVmYZeKqdWCG+nJ7L1vQ2cHiIlG4+wLSgYZxuVKZdjVBKahkCgYEAx7e6MzPzZV6AK7OnVaYIixugGiuB7jWlN93AvPcAXG/y/431Whmj8iepkTcaUI8qa53LChctFAEqA55GCLeT2JJ6nX/aQLY3VrDrEoYUEwlcmOtK6wMLcdMnsSUUN5U9T9P2jQt7FQuLoRNDBCew86kWRYiv45ema5OvTrk6yVU=-----END PRIVATE KEY-----"
+  public-key: "-----BEGIN PUBLIC KEY-----MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwcDm2G+ZlBxfNMuoXEf3hy8wupyYMMBJ2STBtNYLcYEgYSdwwyQmheLww4Kr28iWWasHHNGUOc/r02RMghzsr2Xe2zM53JbUg5tT9NkA+kPRKznWLggKjYXdqF8XxYUfc0M/1VQ2c0uFa9MSObIEGzJynSMh3uMNx9kiL2FD65NeLB1ygkTb6XoQOtK/bdQHuv/YT8TIpsNv4Cj8rb7hYQyvy4ntexV9Gn/Df9jeYqN+i6Gfly7tz5I9wGQX74CK5FppJB9fY70EffDQ0/rXVcNIrpwTFDLNSIct++FTssPEni3auOyIAEnDNWp8Y7SwnqOrmSCqzmX5tSHGV+pESwIDAQAB-----END PUBLIC KEY-----"
+  cors:
+    allowed-origins: "http://localhost:3000,http://localhost:8080"

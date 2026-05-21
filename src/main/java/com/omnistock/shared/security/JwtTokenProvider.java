@@ -141,7 +141,7 @@ public class JwtTokenProvider {
         return publicKey;
     }
 
-    private Claims parseClaims(String token) {
+    public Claims parseClaims(String token) {
         return Jwts.parser().verifyWith(publicKey).build().parseSignedClaims(token).getPayload();
     }
 }

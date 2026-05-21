@@ -20,17 +20,15 @@ import com.omnistock.procurement.repository.SupplierRepository;
 import com.omnistock.shared.domain.AuditActionType;
 import com.omnistock.shared.domain.AuditRecord;
 import com.omnistock.shared.repository.AuditRecordRepository;
+import com.omnistock.shared.service.BusinessNumberGenerator;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
-import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
-import java.util.concurrent.atomic.AtomicLong;
 
 @Service
 public class PurchaseOrderService {
@@ -43,8 +41,7 @@ public class PurchaseOrderService {
     private final ItemSupplierRepository itemSupplierRepository;
     private final AuditRecordRepository auditRecordRepository;
     private final PurchaseOrderMapper purchaseOrderMapper;
-
-    private final AtomicLong sequenceCounter = new AtomicLong(0);
+    private final BusinessNumberGenerator businessNumberGenerator;
 
     public PurchaseOrderService(PurchaseOrderRepository purchaseOrderRepository,
                                 POLineItemRepository poLineItemRepository,
@@ -53,7 +50,8 @@ public class PurchaseOrderService {
                                 SupplierRepository supplierRepository,
                                 ItemSupplierRepository itemSupplierRepository,
                                 AuditRecordRepository auditRecordRepository,
-                                PurchaseOrderMapper purchaseOrderMapper) {
+                                PurchaseOrderMapper purchaseOrderMapper,
+                                BusinessNumberGenerator businessNumberGenerator) {
         this.purchaseOrderRepository = purchaseOrderRepository;
         this.poLineItemRepository = poLineItemRepository;
         this.purchaseRequestRepository = purchaseRequestRepository;
@@ -62,6 +60,7 @@ public class PurchaseOrderService {
         this.itemSupplierRepository = itemSupplierRepository;
         this.auditRecordRepository = auditRecordRepository;
         this.purchaseOrderMapper = purchaseOrderMapper;
+        this.businessNumberGenerator = businessNumberGenerator;
     }
 
     @Transactional
@@ -225,9 +224,7 @@ public class PurchaseOrderService {
     }
 
     private String generatePONumber() {
-        String date = LocalDate.now().format(DateTimeFormatter.ofPattern("yyyyMMdd"));
-        long seq = sequenceCounter.incrementAndGet();
-        return String.format("PO-%s-%04d", date, seq);
+        return businessNumberGenerator.generate("PO");
     }
 
     private PurchaseOrderResponse toResponseWithDetails(PurchaseOrder po) {

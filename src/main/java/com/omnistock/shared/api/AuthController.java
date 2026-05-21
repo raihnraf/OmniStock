@@ -12,6 +12,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -26,9 +27,12 @@ import org.springframework.web.bind.annotation.RestController;
 public class AuthController {
 
     private final AuthService authService;
+    private final long accessTokenExpiration;
 
-    public AuthController(AuthService authService) {
+    public AuthController(AuthService authService,
+                          @Value("${jwt.access-token-expiration}") long accessTokenExpiration) {
         this.authService = authService;
+        this.accessTokenExpiration = accessTokenExpiration;
     }
 
     @PostMapping("/signup")
@@ -52,7 +56,7 @@ public class AuthController {
     })
     public ResponseEntity<LoginResponse> login(@Valid @RequestBody LoginRequest request) {
         TokenPair tokens = authService.login(request);
-        return ResponseEntity.ok(new LoginResponse(tokens.accessToken(), tokens.refreshToken(), 900000));
+        return ResponseEntity.ok(new LoginResponse(tokens.accessToken(), tokens.refreshToken(), accessTokenExpiration));
     }
 
     @PostMapping("/refresh")
@@ -63,7 +67,7 @@ public class AuthController {
     })
     public ResponseEntity<LoginResponse> refresh(@Valid @RequestBody RefreshTokenRequest request) {
         TokenPair tokens = authService.refresh(request);
-        return ResponseEntity.ok(new LoginResponse(tokens.accessToken(), tokens.refreshToken(), 900000));
+        return ResponseEntity.ok(new LoginResponse(tokens.accessToken(), tokens.refreshToken(), accessTokenExpiration));
     }
 
     @PostMapping("/logout")

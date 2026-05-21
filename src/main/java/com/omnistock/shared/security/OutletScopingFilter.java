@@ -3,42 +3,34 @@ package com.omnistock.shared.security;
 import com.omnistock.shared.config.CurrentOutletContext;
 import com.omnistock.shared.domain.Role;
 import io.jsonwebtoken.Claims;
-import io.jsonwebtoken.Jwts;
-import io.jsonwebtoken.security.Keys;
 import jakarta.persistence.EntityManager;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.hibernate.Session;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.annotation.Order;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
-import javax.crypto.SecretKey;
 import java.io.IOException;
-import java.util.Base64;
 import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
 @Component
-@Order(2)
+@Order(100)
 public class OutletScopingFilter extends OncePerRequestFilter {
 
     private final EntityManager entityManager;
     private final JwtTokenProvider jwtTokenProvider;
-    private final SecretKey jwtKey;
 
     public OutletScopingFilter(EntityManager entityManager,
-                               JwtTokenProvider jwtTokenProvider,
-                               @Value("${jwt.secret}") String secret) {
+                               JwtTokenProvider jwtTokenProvider) {
         this.entityManager = entityManager;
         this.jwtTokenProvider = jwtTokenProvider;
-        this.jwtKey = Keys.hmacShaKeyFor(Base64.getDecoder().decode(secret));
     }
 
     @Override
@@ -71,16 +63,7 @@ public class OutletScopingFilter extends OncePerRequestFilter {
             Set<Role> roles = jwtTokenProvider.getRolesFromToken(token);
             CurrentOutletContext.setAdmin(roles.contains(Role.ADMIN));
 
-            if (roles.contains(Role.ADMIN)) {
-                filterChain.doFilter(request, response);
-                return;
-            }
-
-            Claims claims = Jwts.parser()
-                    .verifyWith(jwtKey)
-                    .build()
-                    .parseSignedClaims(token)
-                    .getPayload();
+            Claims claims = jwtTokenProvider.parseClaims(token);
 
             @SuppressWarnings("unchecked")
             java.util.List<?> outletIdStrings = claims.get("outletIds", java.util.List.class);
@@ -90,10 +73,34 @@ public class OutletScopingFilter extends OncePerRequestFilter {
 
             CurrentOutletContext.setOutletIds(outletIds);
 
-            if (!outletIds.isEmpty()) {
+            if (!outletIds.isEmpty() || roles.contains(Role.ADMIN)) {
                 Session session = entityManager.unwrap(Session.class);
-                session.enableFilter("outletScope")
-                        .setParameter("outletIds", outletIds);
+                UUID[] outletIdArray = outletIds.toArray(new UUID[0]);
+                // Enable filters for all modules
+                try {
+                    session.enableFilter("inventoryOutletScope")
+                            .setParameter("outletIds", outletIdArray);
+                } catch (Exception e) {
+                    // Filter may not be defined in this session
+                }
+                try {
+                    session.enableFilter("procurementOutletScope")
+                            .setParameter("outletIds", outletIdArray);
+                } catch (Exception e) {
+                    // Filter may not be defined in this session
+                }
+                try {
+                    session.enableFilter("costcontrolOutletScope")
+                            .setParameter("outletIds", outletIdArray);
+                } catch (Exception e) {
+                    // Filter may not be defined in this session
+                }
+                try {
+                    session.enableFilter("outletScope")
+                            .setParameter("outletIds", outletIdArray);
+                } catch (Exception e) {
+                    // Filter may not be defined in this session
+                }
             }
 
             filterChain.doFilter(request, response);
@@ -102,6 +109,9 @@ public class OutletScopingFilter extends OncePerRequestFilter {
             try {
                 Session session = entityManager.unwrap(Session.class);
                 session.disableFilter("outletScope");
+                session.disableFilter("inventoryOutletScope");
+                session.disableFilter("procurementOutletScope");
+                session.disableFilter("costcontrolOutletScope");
             } catch (Exception ignored) {
             }
         }

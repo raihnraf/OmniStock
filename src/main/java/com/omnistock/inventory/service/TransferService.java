@@ -17,17 +17,15 @@ import com.omnistock.inventory.domain.MovementType;
 import com.omnistock.shared.domain.Outlet;
 import com.omnistock.shared.exception.OutletNotFoundException;
 import com.omnistock.shared.repository.OutletRepository;
+import com.omnistock.shared.service.BusinessNumberGenerator;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
-import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.UUID;
-import java.util.concurrent.atomic.AtomicLong;
 
 @Service
 public class TransferService {
@@ -38,21 +36,22 @@ public class TransferService {
     private final OutletRepository outletRepository;
     private final StockMovementService stockMovementService;
     private final TransferMapper transferMapper;
-
-    private final AtomicLong sequenceCounter = new AtomicLong(0);
+    private final BusinessNumberGenerator businessNumberGenerator;
 
     public TransferService(StockTransferRepository stockTransferRepository,
                            TransferLineItemRepository transferLineItemRepository,
                            ItemRepository itemRepository,
                            OutletRepository outletRepository,
                            StockMovementService stockMovementService,
-                           TransferMapper transferMapper) {
+                           TransferMapper transferMapper,
+                           BusinessNumberGenerator businessNumberGenerator) {
         this.stockTransferRepository = stockTransferRepository;
         this.transferLineItemRepository = transferLineItemRepository;
         this.itemRepository = itemRepository;
         this.outletRepository = outletRepository;
         this.stockMovementService = stockMovementService;
         this.transferMapper = transferMapper;
+        this.businessNumberGenerator = businessNumberGenerator;
     }
 
     @Transactional
@@ -189,7 +188,9 @@ public class TransferService {
         List<StockTransfer> asDest = stockTransferRepository
                 .findByDestinationOutletIdAndStatusOrderByCreatedAtDesc(outletId, TransferStatus.DISPATCHED, pageRequest);
 
-        return asSource.stream()
+        java.util.Set<UUID> seenIds = new java.util.HashSet<>();
+        return java.util.stream.Stream.concat(asSource.stream(), asDest.stream())
+                .filter(t -> seenIds.add(t.getId()))
                 .map(this::toTransferResponse)
                 .toList();
     }
@@ -221,9 +222,7 @@ public class TransferService {
     }
 
     private String generateTransferNumber() {
-        String date = LocalDate.now().format(DateTimeFormatter.ofPattern("yyyyMMdd"));
-        long seq = sequenceCounter.incrementAndGet();
-        return String.format("TRF-%s-%04d", date, seq);
+        return businessNumberGenerator.generate("TRF");
     }
 
     private TransferResponse toTransferResponse(StockTransfer transfer) {

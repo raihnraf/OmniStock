@@ -18,17 +18,15 @@ import com.omnistock.shared.domain.AuditActionType;
 import com.omnistock.shared.domain.AuditRecord;
 import com.omnistock.shared.event.GoodsReceivedEvent;
 import com.omnistock.shared.repository.AuditRecordRepository;
+import com.omnistock.shared.service.BusinessNumberGenerator;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.time.Instant;
-import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.UUID;
-import java.util.concurrent.atomic.AtomicLong;
 
 @Service
 public class GoodsReceiptService {
@@ -42,8 +40,7 @@ public class GoodsReceiptService {
     private final AuditRecordRepository auditRecordRepository;
     private final ApplicationEventPublisher eventPublisher;
     private final GoodsReceiptMapper goodsReceiptMapper;
-
-    private final AtomicLong sequenceCounter = new AtomicLong(0);
+    private final BusinessNumberGenerator businessNumberGenerator;
 
     public GoodsReceiptService(GoodsReceiptRepository goodsReceiptRepository,
                                GoodsReceiptLineItemRepository goodsReceiptLineItemRepository,
@@ -53,7 +50,8 @@ public class GoodsReceiptService {
                                SupplierService supplierService,
                                AuditRecordRepository auditRecordRepository,
                                ApplicationEventPublisher eventPublisher,
-                               GoodsReceiptMapper goodsReceiptMapper) {
+                               GoodsReceiptMapper goodsReceiptMapper,
+                               BusinessNumberGenerator businessNumberGenerator) {
         this.goodsReceiptRepository = goodsReceiptRepository;
         this.goodsReceiptLineItemRepository = goodsReceiptLineItemRepository;
         this.purchaseOrderRepository = purchaseOrderRepository;
@@ -63,6 +61,7 @@ public class GoodsReceiptService {
         this.auditRecordRepository = auditRecordRepository;
         this.eventPublisher = eventPublisher;
         this.goodsReceiptMapper = goodsReceiptMapper;
+        this.businessNumberGenerator = businessNumberGenerator;
     }
 
     @Transactional
@@ -182,9 +181,7 @@ public class GoodsReceiptService {
     }
 
     private String generateGRNumber() {
-        String date = LocalDate.now().format(DateTimeFormatter.ofPattern("yyyyMMdd"));
-        long seq = sequenceCounter.incrementAndGet();
-        return String.format("GR-%s-%04d", date, seq);
+        return businessNumberGenerator.generate("GR");
     }
 
     private GoodsReceiptResponse toResponseWithDetails(GoodsReceipt gr) {
