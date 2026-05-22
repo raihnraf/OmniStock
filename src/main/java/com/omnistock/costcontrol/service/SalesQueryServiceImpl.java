@@ -3,6 +3,7 @@ package com.omnistock.costcontrol.service;
 import com.omnistock.costcontrol.domain.SalesEntry;
 import com.omnistock.costcontrol.repository.SalesEntryRepository;
 import com.omnistock.shared.service.SalesQueryService;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -37,7 +38,8 @@ public class SalesQueryServiceImpl implements SalesQueryService {
     @Transactional(readOnly = true)
     public Map<UUID, BigDecimal> getTotalSalesByRecipeGrouped(UUID outletId, LocalDate start, LocalDate end) {
         List<SalesEntry> entries = salesEntryRepository
-            .findByOutletIdAndSaleDateBetween(outletId, start, end);
+            .findByOutletIdAndSaleDateBetween(outletId, start, end, Pageable.unpaged())
+            .getContent();
 
         Map<UUID, BigDecimal> grouped = new HashMap<>();
         for (SalesEntry entry : entries) {

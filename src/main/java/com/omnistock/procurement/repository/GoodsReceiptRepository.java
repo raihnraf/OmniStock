@@ -1,6 +1,8 @@
 package com.omnistock.procurement.repository;
 
 import com.omnistock.procurement.domain.GoodsReceipt;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -16,7 +18,7 @@ public interface GoodsReceiptRepository extends JpaRepository<GoodsReceipt, UUID
 
     List<GoodsReceipt> findByPurchaseOrderId(UUID purchaseOrderId);
 
-    List<GoodsReceipt> findByOutletIdOrderByCreatedAtDesc(UUID outletId);
+    Page<GoodsReceipt> findByOutletIdOrderByCreatedAtDesc(UUID outletId, Pageable pageable);
 
     @Query("SELECT gr FROM GoodsReceipt gr WHERE gr.outletId = :outletId AND gr.createdAt BETWEEN :start AND :end ORDER BY gr.createdAt DESC")
     List<GoodsReceipt> findByOutletIdAndCreatedAtBetween(@Param("outletId") UUID outletId,

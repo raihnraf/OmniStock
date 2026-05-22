@@ -2,6 +2,7 @@ package com.omnistock.inventory.repository;
 
 import com.omnistock.inventory.domain.OpnameSession;
 import com.omnistock.inventory.domain.OpnameStatus;
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 
@@ -13,7 +14,7 @@ public interface OpnameSessionRepository extends JpaRepository<OpnameSession, UU
 
     List<OpnameSession> findByOutletIdAndStatusOrderByCreatedAtDesc(UUID outletId, OpnameStatus status);
 
-    List<OpnameSession> findByOutletIdOrderByCreatedAtDesc(UUID outletId, Pageable pageable);
+    Page<OpnameSession> findByOutletIdOrderByCreatedAtDesc(UUID outletId, Pageable pageable);
 
     Optional<OpnameSession> findByIdAndOutletId(UUID id, UUID outletId);
 }

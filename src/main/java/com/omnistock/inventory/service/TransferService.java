@@ -18,6 +18,7 @@ import com.omnistock.shared.domain.Outlet;
 import com.omnistock.shared.exception.OutletNotFoundException;
 import com.omnistock.shared.repository.OutletRepository;
 import com.omnistock.shared.service.BusinessNumberGenerator;
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
@@ -184,9 +185,11 @@ public class TransferService {
     public List<TransferResponse> getInTransitTransfers(UUID outletId) {
         PageRequest pageRequest = PageRequest.of(0, 100, Sort.by("createdAt").descending());
         List<StockTransfer> asSource = stockTransferRepository
-                .findBySourceOutletIdAndStatusOrderByCreatedAtDesc(outletId, TransferStatus.DISPATCHED, pageRequest);
+                .findBySourceOutletIdAndStatusOrderByCreatedAtDesc(outletId, TransferStatus.DISPATCHED, pageRequest)
+                .getContent();
         List<StockTransfer> asDest = stockTransferRepository
-                .findByDestinationOutletIdAndStatusOrderByCreatedAtDesc(outletId, TransferStatus.DISPATCHED, pageRequest);
+                .findByDestinationOutletIdAndStatusOrderByCreatedAtDesc(outletId, TransferStatus.DISPATCHED, pageRequest)
+                .getContent();
 
         java.util.Set<UUID> seenIds = new java.util.HashSet<>();
         return java.util.stream.Stream.concat(asSource.stream(), asDest.stream())
@@ -196,15 +199,13 @@ public class TransferService {
     }
 
     @Transactional(readOnly = true)
-    public List<TransferResponse> listTransfers(UUID outletId, String direction, int page, int size) {
+    public Page<TransferResponse> listTransfers(UUID outletId, String direction, int page, int size) {
         PageRequest pageRequest = PageRequest.of(page, size, Sort.by("createdAt").descending());
-        List<StockTransfer> transfers = "sent".equalsIgnoreCase(direction)
+        Page<StockTransfer> transfers = "sent".equalsIgnoreCase(direction)
                 ? stockTransferRepository.findBySourceOutletIdOrderByCreatedAtDesc(outletId, pageRequest)
                 : stockTransferRepository.findByDestinationOutletIdOrderByCreatedAtDesc(outletId, pageRequest);
 
-        return transfers.stream()
-                .map(this::toTransferResponse)
-                .toList();
+        return transfers.map(this::toTransferResponse);
     }
 
     @Transactional(readOnly = true)

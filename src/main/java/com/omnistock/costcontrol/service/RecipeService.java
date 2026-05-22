@@ -12,6 +12,8 @@ import com.omnistock.shared.domain.AuditActionType;
 import com.omnistock.shared.domain.AuditRecord;
 import com.omnistock.shared.repository.AuditRecordRepository;
 import com.omnistock.shared.repository.OutletRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -76,9 +78,9 @@ public class RecipeService {
     }
 
     @Transactional(readOnly = true)
-    public List<RecipeResponse> listRecipes(UUID outletId) {
-        List<Recipe> recipes = recipeRepository.findByOutletIdAndIsActiveTrue(outletId);
-        return recipeMapper.toResponseList(recipes);
+    public Page<RecipeResponse> listRecipes(UUID outletId, Pageable pageable) {
+        Page<Recipe> recipes = recipeRepository.findByOutletIdAndIsActiveTrue(outletId, pageable);
+        return recipes.map(recipeMapper::toResponse);
     }
 
     @Transactional

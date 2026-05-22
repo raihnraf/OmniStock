@@ -14,6 +14,7 @@ import com.omnistock.shared.domain.AuditActionType;
 import com.omnistock.shared.domain.AuditRecord;
 import com.omnistock.shared.repository.AuditRecordRepository;
 import org.springframework.context.ApplicationEventPublisher;
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
@@ -116,16 +117,14 @@ public class StockMovementService {
     }
 
     @Transactional(readOnly = true)
-    public List<StockMovementResponse> getMovementHistory(UUID itemId, int page, int size) {
+    public Page<StockMovementResponse> getMovementHistory(UUID itemId, int page, int size) {
         Item item = itemRepository.findById(itemId)
                 .orElseThrow(() -> new IllegalArgumentException("Item not found: " + itemId));
 
         PageRequest pageRequest = PageRequest.of(page, size, Sort.by("createdAt").descending());
-        List<StockMovement> movements = stockMovementRepository.findByItemIdAndOutletIdOrderByCreatedAtDesc(
-                itemId, item.getOutlet().getId(), pageRequest);
-        return movements.stream()
-                .map(stockMovementMapper::toResponse)
-                .toList();
+        return stockMovementRepository.findByItemIdAndOutletIdOrderByCreatedAtDesc(
+                itemId, item.getOutlet().getId(), pageRequest)
+                .map(stockMovementMapper::toResponse);
     }
 
     @Transactional(readOnly = true)

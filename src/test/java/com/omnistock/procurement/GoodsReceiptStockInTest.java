@@ -256,11 +256,13 @@ class GoodsReceiptStockInTest {
 
         // 10. Verify movement history includes the STOCK_IN from goods receipt
         @SuppressWarnings("unchecked")
-        List<Map<String, Object>> movementHistory = client.get()
+        Map<String, Object> movementPage = client.get()
                 .uri("/api/inventory/items/{itemId}/movements", itemId)
                 .header("Authorization", "Bearer " + accessToken)
                 .retrieve()
-                .body(List.class);
+                .body(Map.class);
+        @SuppressWarnings("unchecked")
+        List<Map<String, Object>> movementHistory = (List<Map<String, Object>>) movementPage.get("content");
         assertThat(movementHistory).isNotEmpty();
         boolean hasGoodsReceiptMovement = movementHistory.stream().anyMatch(m ->
                 "STOCK_IN".equals(String.valueOf(m.get("movementType"))) &&

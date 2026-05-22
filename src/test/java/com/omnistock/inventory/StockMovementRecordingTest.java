@@ -350,11 +350,14 @@ class StockMovementRecordingTest {
 
         // Get movement history
         @SuppressWarnings("unchecked")
-        List<Map<String, Object>> history = client.get()
+        Map<String, Object> page = client.get()
                 .uri("/api/inventory/items/{itemId}/movements", itemId)
                 .header("Authorization", "Bearer " + accessToken)
                 .retrieve()
-                .body(List.class);
+                .body(Map.class);
+
+        @SuppressWarnings("unchecked")
+        List<Map<String, Object>> history = (List<Map<String, Object>>) page.get("content");
 
         assertThat(history).hasSize(3);
         assertThat(history.get(0).get("movementType")).isEqualTo(MovementType.WASTE.toString());
@@ -445,7 +448,7 @@ class StockMovementRecordingTest {
                     .toBodilessEntity();
             assertThat(false).as("Expected 400 for zero quantity").isTrue();
         } catch (org.springframework.web.client.HttpClientErrorException.BadRequest e) {
-            assertThat(e.getResponseBodyAsString()).contains("Quantity cannot be zero");
+            assertThat(e.getResponseBodyAsString()).contains("Quantity must be positive");
         }
     }
 }

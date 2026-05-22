@@ -11,6 +11,8 @@ import com.omnistock.shared.domain.Outlet;
 import com.omnistock.shared.exception.OutletNotFoundException;
 import com.omnistock.shared.repository.AuditRecordRepository;
 import com.omnistock.shared.repository.OutletRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
@@ -80,10 +82,9 @@ public class ItemService {
     }
 
     @Transactional(readOnly = true)
-    public List<ItemResponse> listActiveItems() {
-        return itemRepository.findByIsActiveTrueOrderByCreatedAtDesc().stream()
-                .map(itemMapper::toResponse)
-                .toList();
+    public Page<ItemResponse> listActiveItems(Pageable pageable) {
+        return itemRepository.findByIsActiveTrueOrderByCreatedAtDesc(pageable)
+                .map(itemMapper::toResponse);
     }
 
     @Transactional(readOnly = true)

@@ -1,6 +1,7 @@
 package com.omnistock.procurement.dto;
 
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 
 import java.util.List;
@@ -15,6 +16,7 @@ public record PurchaseRequestRequest(
 
     String notes,
 
+    @NotEmpty(message = "At least one line item is required")
     @Valid
     List<PurchaseRequestLineItemRequest> lineItems
 ) {

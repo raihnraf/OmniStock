@@ -8,6 +8,8 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -46,11 +48,12 @@ public class SalesEntryController {
 
     @GetMapping
     @PreAuthorize("isAuthenticated()")
-    @Operation(summary = "List sales entries by date range")
-    public ResponseEntity<List<SalesEntryResponse>> listSalesEntries(
+    @Operation(summary = "List sales entries by date range (paginated)")
+    public ResponseEntity<Page<SalesEntryResponse>> listSalesEntries(
             @RequestParam UUID outletId,
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate startDate,
-            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate endDate) {
-        return ResponseEntity.ok(salesEntryService.getEntriesByOutletAndDateRange(outletId, startDate, endDate));
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate endDate,
+            Pageable pageable) {
+        return ResponseEntity.ok(salesEntryService.getEntriesByOutletAndDateRange(outletId, startDate, endDate, pageable));
     }
 }

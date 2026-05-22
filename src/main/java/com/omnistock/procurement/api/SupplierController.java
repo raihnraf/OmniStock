@@ -12,6 +12,8 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -85,13 +87,13 @@ public class SupplierController {
 
     @GetMapping
     @PreAuthorize("hasAnyRole('ADMIN', 'PURCHASING_MANAGER', 'COST_CONTROL', 'FINANCE')")
-    @Operation(summary = "List all active suppliers")
+    @Operation(summary = "List all active suppliers (paginated)")
     @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "List of active suppliers"),
+            @ApiResponse(responseCode = "200", description = "Paginated list of active suppliers"),
             @ApiResponse(responseCode = "403", description = "Forbidden")
     })
-    public ResponseEntity<List<SupplierResponse>> listActiveSuppliers() {
-        return ResponseEntity.ok(supplierService.listActiveSuppliers());
+    public ResponseEntity<Page<SupplierResponse>> listActiveSuppliers(Pageable pageable) {
+        return ResponseEntity.ok(supplierService.listActiveSuppliers(pageable));
     }
 
     @GetMapping("/{id}")

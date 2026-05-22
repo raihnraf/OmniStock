@@ -1,13 +1,13 @@
 # OmniStock Codebase Audit
 
-**Date:** 2026-05-21
+**Date:** 2026-05-22
 **Auditor:** Senior Backend Architect / Code Reviewer
 **Scope:** Full codebase — shared, inventory, procurement, costcontrol modules
 **Commit baseline:** 70032b7
 
 ---
 
-## Fixes Applied (2026-05-21)
+## Fixes Applied (2026-05-21 / 2026-05-22)
 
 ### ✅ Completed
 
@@ -30,6 +30,8 @@
 | **GC-1** | Medium | GoodsReceiptController hardcoded `receiverId = "system"` | Injected `UserRepository`, resolve authenticated user UUID from SecurityContext. Falls back to zero UUID if unauthenticated. |
 | **FIX-1** | High | `StockMovement.stockIn()` drops `reason` — factory method hardcodes `reason = null` | Added `reason` parameter to `StockMovement.stockIn()` and pass `request.reason()` from `StockMovementService.createMovement()`. |
 | **FIX-2** | Medium | `GoodsReceiptStockInTest` used wrong JSON field names (`receiptNumber`, snake_case) | Fixed to use actual camelCase field names (`grNumber`, `movementType`, `referenceType`) matching REST API response. Added direct repository assertions (movement count, outlet/item match, quantity sign, SUM query, Redis cache check) for systematic debugging. |
+| **DTO-H** | Medium | DTO validation hardening — nested line item validation gaps | Added `@NotEmpty @Valid` on all parent request `lineItems` fields. Added `@NotNull`, `@Positive`, `@NotBlank` on all nested line item request DTOs (`GoodsReceiptLineItemRequest`, `PurchaseRequestLineItemRequest`, `POLineItemRequest`, `TransferLineItemRequest`, `RecipeLineItemRequest`). All parent DTOs (`GoodsReceiptRequest`, `PurchaseRequestRequest`, `PurchaseOrderRequest`, `TransferRequest`, `RecipeRequest`) now have `@Valid` on their `lineItems` lists. |
+| **API-5.1** | High | No pagination on list endpoints across all modules | Converted all list endpoints to return `Page<T>` with `page`, `size`, `sort` query params. Changed 11 repositories (`ItemRepository`, `RecipeRepository`, `SupplierRepository`, `GoodsReceiptRepository`, `PurchaseOrderRepository`, `PurchaseRequestRepository`, `SalesEntryRepository`, `StockMovementRepository`, `StockTransferRepository`, `OpnameSessionRepository`, `StockMovementRepository`) to accept `Pageable`. Updated 9 services and 8 controllers. Updated 3 integration tests (`StockMovementRecordingTest`, `GoodsReceiptStockInTest`, `RbacTest`) to handle `Page` response format (`content`, `totalElements`, etc.). |
 | **T-5** | — | No recipe costing tests | Created `RecipeCostingAccuracyTest` with 6 test cases covering: kg→g conversion, 1g precision edge, same-unit identity, missing conversion error, zero-stock cost, yield-adjusted cost. All pass. |
 | **T-6** | — | No BusinessNumberGenerator tests | Created `BusinessNumberGeneratorTest` with 8 test cases covering: format, sequence, prefix isolation, 5-digit overflow, TTL, reset, concurrent uniqueness (60 calls), date-specific reset. All pass. |
 | **T-7** | — | No RBAC/security tests | Created `RbacTest` with 9 test cases covering: STAFF→403 on admin endpoints, CHEF→403 on admin endpoints, ADMIN→200, STAFF→403 on outlet creation, role-based PO creation denial, item deactivation denial, unauthenticated→403. All pass. |

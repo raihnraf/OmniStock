@@ -17,6 +17,8 @@ import com.omnistock.shared.domain.User;
 import com.omnistock.shared.repository.AuditRecordRepository;
 import com.omnistock.shared.repository.UserRepository;
 import com.omnistock.shared.service.BusinessNumberGenerator;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
@@ -158,17 +160,15 @@ public class PurchaseRequestService {
     }
 
     @Transactional(readOnly = true)
-    public List<PurchaseRequestResponse> listPurchaseRequestsByOutlet(UUID outletId) {
-        return purchaseRequestRepository.findByOutletIdOrderByCreatedAtDesc(outletId).stream()
-                .map(this::toResponseWithDetails)
-                .toList();
+    public Page<PurchaseRequestResponse> listPurchaseRequestsByOutlet(UUID outletId, Pageable pageable) {
+        return purchaseRequestRepository.findByOutletIdOrderByCreatedAtDesc(outletId, pageable)
+                .map(this::toResponseWithDetails);
     }
 
     @Transactional(readOnly = true)
-    public List<PurchaseRequestResponse> listPurchaseRequestsByStatus(PRStatus status) {
-        return purchaseRequestRepository.findByStatus(status).stream()
-                .map(this::toResponseWithDetails)
-                .toList();
+    public Page<PurchaseRequestResponse> listPurchaseRequestsByStatus(PRStatus status, Pageable pageable) {
+        return purchaseRequestRepository.findByStatus(status, pageable)
+                .map(this::toResponseWithDetails);
     }
 
     @Transactional(readOnly = true)

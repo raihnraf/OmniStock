@@ -11,6 +11,8 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -78,23 +80,23 @@ public class GoodsReceiptController {
 
     @GetMapping
     @PreAuthorize("hasAnyRole('ADMIN', 'PURCHASING_MANAGER', 'OUTLET_MANAGER', 'COST_CONTROL', 'FINANCE')")
-    @Operation(summary = "List goods receipts by PO or outlet")
+    @Operation(summary = "List goods receipts by PO or outlet (paginated when filtered by outlet)")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "List of goods receipts"),
             @ApiResponse(responseCode = "403", description = "Forbidden")
     })
-    public ResponseEntity<List<GoodsReceiptResponse>> listGoodsReceipts(
+    public ResponseEntity<?> listGoodsReceipts(
             @Parameter(description = "Filter by PO ID") @RequestParam(required = false) UUID poId,
-            @Parameter(description = "Filter by outlet ID") @RequestParam(required = false) UUID outletId) {
-        List<GoodsReceiptResponse> results;
+            @Parameter(description = "Filter by outlet ID") @RequestParam(required = false) UUID outletId,
+            Pageable pageable) {
         if (poId != null) {
-            results = goodsReceiptService.getGoodsReceiptsByPO(poId);
-        } else if (outletId != null) {
-            results = goodsReceiptService.listGoodsReceiptsByOutlet(outletId);
-        } else {
-            results = List.of();
+            List<GoodsReceiptResponse> results = goodsReceiptService.getGoodsReceiptsByPO(poId);
+            return ResponseEntity.ok(results);
         }
-        return ResponseEntity.ok(results);
+        if (outletId != null) {
+            return ResponseEntity.ok(goodsReceiptService.listGoodsReceiptsByOutlet(outletId, pageable));
+        }
+        return ResponseEntity.ok(Page.empty());
     }
 
     @GetMapping("/{id}/line-items")

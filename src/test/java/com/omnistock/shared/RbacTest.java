@@ -341,15 +341,16 @@ class RbacTest {
     void crossOutletIsolation_itemsListEndpointsExist() {
         RestClient client = restClient();
 
-        // Verify the item list endpoint works for authenticated users
+        // Verify the item list endpoint works for authenticated users (now paginated)
         @SuppressWarnings("unchecked")
-        java.util.List<Map<String, Object>> items = client.get()
+        Map<String, Object> page = client.get()
                 .uri("/api/inventory/items")
                 .header("Authorization", "Bearer " + staffToken)
                 .retrieve()
-                .body(java.util.List.class);
+                .body(Map.class);
 
-        assertThat(items).isNotNull();
+        assertThat(page).isNotNull();
+        assertThat(page.get("content")).isNotNull();
     }
 
     @Test

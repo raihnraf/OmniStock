@@ -2,6 +2,8 @@ package com.omnistock.procurement.repository;
 
 import com.omnistock.procurement.domain.PRStatus;
 import com.omnistock.procurement.domain.PurchaseRequest;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
@@ -12,9 +14,9 @@ public interface PurchaseRequestRepository extends JpaRepository<PurchaseRequest
 
     List<PurchaseRequest> findByOutletIdAndStatusIn(UUID outletId, List<PRStatus> statuses);
 
-    List<PurchaseRequest> findByStatus(PRStatus status);
+    Page<PurchaseRequest> findByStatus(PRStatus status, Pageable pageable);
 
     Optional<PurchaseRequest> findByPrNumber(String prNumber);
 
-    List<PurchaseRequest> findByOutletIdOrderByCreatedAtDesc(UUID outletId);
+    Page<PurchaseRequest> findByOutletIdOrderByCreatedAtDesc(UUID outletId, Pageable pageable);
 }

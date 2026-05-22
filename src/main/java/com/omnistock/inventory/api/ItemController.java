@@ -8,6 +8,8 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -69,9 +71,9 @@ public class ItemController {
 
     @GetMapping
     @PreAuthorize("isAuthenticated()")
-    @Operation(summary = "List active items")
-    public ResponseEntity<List<ItemResponse>> listActiveItems() {
-        return ResponseEntity.ok(itemService.listActiveItems());
+    @Operation(summary = "List active items (paginated)")
+    public ResponseEntity<Page<ItemResponse>> listActiveItems(Pageable pageable) {
+        return ResponseEntity.ok(itemService.listActiveItems(pageable));
     }
 
     @GetMapping("/{id}")

@@ -1,5 +1,6 @@
 package com.omnistock.procurement.dto;
 
+import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
@@ -16,6 +17,7 @@ public record SupplierRequest(
     @Size(max = 100, message = "Contact person must be at most 100 characters")
     String contactPerson,
 
+    @Email(message = "Email must be valid")
     @Size(max = 100, message = "Email must be at most 100 characters")
     String email,
 

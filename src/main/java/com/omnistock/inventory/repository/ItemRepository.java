@@ -3,6 +3,8 @@ package com.omnistock.inventory.repository;
 import com.omnistock.inventory.domain.Item;
 import com.omnistock.inventory.domain.ItemCategory;
 import jakarta.persistence.LockModeType;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
@@ -14,7 +16,7 @@ import java.util.UUID;
 
 public interface ItemRepository extends JpaRepository<Item, UUID> {
 
-    List<Item> findByIsActiveTrueOrderByCreatedAtDesc();
+    Page<Item> findByIsActiveTrueOrderByCreatedAtDesc(Pageable pageable);
 
     Optional<Item> findByOutletIdAndCodeAndIsActiveTrue(UUID outletId, String code);
 

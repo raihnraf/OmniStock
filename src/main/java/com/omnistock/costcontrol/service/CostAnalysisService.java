@@ -10,6 +10,7 @@ import com.omnistock.shared.service.ItemQueryService;
 import com.omnistock.shared.service.PurchaseQueryService;
 import com.omnistock.shared.service.SalesQueryService;
 import com.omnistock.shared.service.StockBalanceQueryService;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -50,7 +51,8 @@ public class CostAnalysisService {
 
     @Transactional(readOnly = true)
     public TheoreticalVsActualResponse calculateTheoreticalVsActual(UUID outletId, LocalDate start, LocalDate end) {
-        List<Recipe> recipes = recipeRepository.findByOutletIdAndIsActiveTrue(outletId);
+        List<Recipe> recipes = recipeRepository.findByOutletIdAndIsActiveTrue(outletId, Pageable.unpaged())
+                .getContent();
 
         BigDecimal theoreticalCost = BigDecimal.ZERO;
         for (Recipe recipe : recipes) {

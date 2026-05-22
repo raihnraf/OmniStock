@@ -13,6 +13,7 @@ public record StockMovementRequest(
     MovementType movementType,
 
     @NotNull(message = "Quantity is required")
+    @Positive(message = "Quantity must be positive")
     BigDecimal quantity,
 
     @Positive(message = "Unit cost must be positive")

@@ -16,6 +16,8 @@ import com.omnistock.procurement.repository.SupplierRepository;
 import com.omnistock.shared.domain.AuditActionType;
 import com.omnistock.shared.domain.AuditRecord;
 import com.omnistock.shared.repository.AuditRecordRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
@@ -106,10 +108,9 @@ public class SupplierService {
     }
 
     @Transactional(readOnly = true)
-    public List<SupplierResponse> listActiveSuppliers() {
-        return supplierRepository.findByActiveTrueOrderByCreatedAtDesc().stream()
-                .map(supplierMapper::toResponse)
-                .toList();
+    public Page<SupplierResponse> listActiveSuppliers(Pageable pageable) {
+        return supplierRepository.findByActiveTrueOrderByCreatedAtDesc(pageable)
+                .map(supplierMapper::toResponse);
     }
 
     @Transactional(readOnly = true)

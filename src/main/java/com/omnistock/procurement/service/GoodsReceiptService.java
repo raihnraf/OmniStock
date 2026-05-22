@@ -20,6 +20,8 @@ import com.omnistock.shared.event.GoodsReceivedEvent;
 import com.omnistock.shared.repository.AuditRecordRepository;
 import com.omnistock.shared.service.BusinessNumberGenerator;
 import org.springframework.context.ApplicationEventPublisher;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -167,10 +169,9 @@ public class GoodsReceiptService {
     }
 
     @Transactional(readOnly = true)
-    public List<GoodsReceiptResponse> listGoodsReceiptsByOutlet(UUID outletId) {
-        return goodsReceiptRepository.findByOutletIdOrderByCreatedAtDesc(outletId).stream()
-                .map(this::toResponseWithDetails)
-                .toList();
+    public Page<GoodsReceiptResponse> listGoodsReceiptsByOutlet(UUID outletId, Pageable pageable) {
+        return goodsReceiptRepository.findByOutletIdOrderByCreatedAtDesc(outletId, pageable)
+                .map(this::toResponseWithDetails);
     }
 
     @Transactional(readOnly = true)

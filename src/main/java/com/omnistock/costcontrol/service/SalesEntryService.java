@@ -8,6 +8,8 @@ import com.omnistock.costcontrol.mapper.SalesEntryMapper;
 import com.omnistock.costcontrol.repository.RecipeRepository;
 import com.omnistock.costcontrol.repository.SalesEntryRepository;
 import com.omnistock.shared.repository.OutletRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -67,10 +69,9 @@ public class SalesEntryService {
     }
 
     @Transactional(readOnly = true)
-    public List<SalesEntryResponse> getEntriesByOutletAndDateRange(UUID outletId, LocalDate start, LocalDate end) {
-        List<SalesEntry> entries = salesEntryRepository.findByOutletIdAndSaleDateBetween(outletId, start, end);
-        return entries.stream()
-            .map(entry -> {
+    public Page<SalesEntryResponse> getEntriesByOutletAndDateRange(UUID outletId, LocalDate start, LocalDate end, Pageable pageable) {
+        Page<SalesEntry> entries = salesEntryRepository.findByOutletIdAndSaleDateBetween(outletId, start, end, pageable);
+        return entries.map(entry -> {
                 var baseResponse = salesEntryMapper.toResponse(entry);
                 var recipe = recipeRepository.getReferenceById(entry.getRecipeId());
                 return new SalesEntryResponse(
@@ -82,7 +83,6 @@ public class SalesEntryService {
                     baseResponse.saleDate(),
                     baseResponse.createdAt()
                 );
-            })
-            .toList();
+            });
     }
 }

@@ -10,6 +10,8 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -93,23 +95,22 @@ public class PurchaseOrderController {
 
     @GetMapping
     @PreAuthorize("hasAnyRole('ADMIN', 'PURCHASING_MANAGER', 'OUTLET_MANAGER', 'COST_CONTROL', 'FINANCE')")
-    @Operation(summary = "List purchase orders by outlet or supplier")
+    @Operation(summary = "List purchase orders by outlet or supplier (paginated)")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "List of POs"),
             @ApiResponse(responseCode = "403", description = "Forbidden")
     })
-    public ResponseEntity<List<PurchaseOrderResponse>> listPurchaseOrders(
+    public ResponseEntity<?> listPurchaseOrders(
             @Parameter(description = "Filter by outlet ID") @RequestParam(required = false) UUID outletId,
-            @Parameter(description = "Filter by supplier ID") @RequestParam(required = false) UUID supplierId) {
-        List<PurchaseOrderResponse> results;
+            @Parameter(description = "Filter by supplier ID") @RequestParam(required = false) UUID supplierId,
+            Pageable pageable) {
         if (outletId != null) {
-            results = purchaseOrderService.listPurchaseOrdersByOutlet(outletId);
-        } else if (supplierId != null) {
-            results = purchaseOrderService.listPurchaseOrdersBySupplier(supplierId);
-        } else {
-            results = List.of();
+            return ResponseEntity.ok(purchaseOrderService.listPurchaseOrdersByOutlet(outletId, pageable));
         }
-        return ResponseEntity.ok(results);
+        if (supplierId != null) {
+            return ResponseEntity.ok(purchaseOrderService.listPurchaseOrdersBySupplier(supplierId, pageable));
+        }
+        return ResponseEntity.ok(Page.empty());
     }
 
     @GetMapping("/{id}/line-items")

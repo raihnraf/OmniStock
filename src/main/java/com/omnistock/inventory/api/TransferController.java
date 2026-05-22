@@ -9,6 +9,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -82,8 +83,8 @@ public class TransferController {
 
     @GetMapping
     @PreAuthorize("isAuthenticated()")
-    @Operation(summary = "List transfers for an outlet")
-    public ResponseEntity<List<TransferResponse>> listTransfers(
+    @Operation(summary = "List transfers for an outlet (paginated)")
+    public ResponseEntity<Page<TransferResponse>> listTransfers(
             @RequestParam UUID outletId,
             @RequestParam(defaultValue = "sent") String direction,
             @RequestParam(defaultValue = "0") int page,

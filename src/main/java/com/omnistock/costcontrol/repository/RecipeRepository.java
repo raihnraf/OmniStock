@@ -1,6 +1,8 @@
 package com.omnistock.costcontrol.repository;
 
 import com.omnistock.costcontrol.domain.Recipe;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -11,7 +13,7 @@ import java.util.UUID;
 
 public interface RecipeRepository extends JpaRepository<Recipe, UUID> {
 
-    List<Recipe> findByOutletIdAndIsActiveTrue(UUID outletId);
+    Page<Recipe> findByOutletIdAndIsActiveTrue(UUID outletId, Pageable pageable);
 
     Optional<Recipe> findByIdAndOutletIdAndIsActiveTrue(UUID id, UUID outletId);
 

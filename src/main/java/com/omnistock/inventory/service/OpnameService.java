@@ -15,6 +15,7 @@ import com.omnistock.inventory.repository.OpnameSessionRepository;
 import com.omnistock.shared.domain.Outlet;
 import com.omnistock.shared.exception.OutletNotFoundException;
 import com.omnistock.shared.repository.OutletRepository;
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
@@ -154,12 +155,10 @@ public class OpnameService {
     }
 
     @Transactional(readOnly = true)
-    public List<OpnameSessionResponse> listSessions(UUID outletId, int page, int size) {
+    public Page<OpnameSessionResponse> listSessions(UUID outletId, int page, int size) {
         PageRequest pageRequest = PageRequest.of(page, size, Sort.by("createdAt").descending());
-        List<OpnameSession> sessions = opnameSessionRepository.findByOutletIdOrderByCreatedAtDesc(outletId, pageRequest);
-        return sessions.stream()
-                .map(s -> toSessionResponse(s, opnameItemRepository.findBySession(s.getId()).size()))
-                .toList();
+        Page<OpnameSession> sessions = opnameSessionRepository.findByOutletIdOrderByCreatedAtDesc(outletId, pageRequest);
+        return sessions.map(s -> toSessionResponse(s, opnameItemRepository.findBySession(s.getId()).size()));
     }
 
     @Transactional(readOnly = true)

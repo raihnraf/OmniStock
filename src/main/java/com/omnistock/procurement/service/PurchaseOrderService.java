@@ -21,6 +21,8 @@ import com.omnistock.shared.domain.AuditActionType;
 import com.omnistock.shared.domain.AuditRecord;
 import com.omnistock.shared.repository.AuditRecordRepository;
 import com.omnistock.shared.service.BusinessNumberGenerator;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -173,19 +175,17 @@ public class PurchaseOrderService {
     }
 
     @Transactional(readOnly = true)
-    public List<PurchaseOrderResponse> listPurchaseOrdersByOutlet(UUID outletId) {
-        return purchaseOrderRepository.findByOutletIdOrderByCreatedAtDesc(outletId).stream()
-                .map(this::toResponseWithDetails)
-                .toList();
+    public Page<PurchaseOrderResponse> listPurchaseOrdersByOutlet(UUID outletId, Pageable pageable) {
+        return purchaseOrderRepository.findByOutletIdOrderByCreatedAtDesc(outletId, pageable)
+                .map(this::toResponseWithDetails);
     }
 
     @Transactional(readOnly = true)
-    public List<PurchaseOrderResponse> listPurchaseOrdersBySupplier(UUID supplierId) {
+    public Page<PurchaseOrderResponse> listPurchaseOrdersBySupplier(UUID supplierId, Pageable pageable) {
         return purchaseOrderRepository.findBySupplierIdAndStatusIn(supplierId, List.of(
-                        POStatus.DRAFT, POStatus.ISSUED, POStatus.PARTIALLY_RECEIVED, POStatus.FULLY_RECEIVED))
-                .stream()
-                .map(this::toResponseWithDetails)
-                .toList();
+                        POStatus.DRAFT, POStatus.ISSUED, POStatus.PARTIALLY_RECEIVED, POStatus.FULLY_RECEIVED),
+                pageable)
+                .map(this::toResponseWithDetails);
     }
 
     @Transactional(readOnly = true)
